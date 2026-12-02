@@ -27,6 +27,12 @@ docker compose build araclar
 docker compose --profile arama --profile pano --profile servis up -d
 docker compose exec araclar python araclar/dogrula.py          # (Git Bash / WSL'de: ./dogrula.sh --tam)
 docker compose exec spark spark-submit is/dogrula_spark.py
+docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sablon log > kanit/senaryo.txt
+```
+
+Windows PowerShell'de son satır yerine şunu kullanın (PowerShell'in `>` işareti dosyayı UTF-16 yazar, Türkçe harfler bozulur):
+
+```powershell
 docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sablon log | Out-File -Encoding utf8 kanit/senaryo.txt
 ```
 
@@ -34,7 +40,7 @@ docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sab
 
 ```bash
 # Ham veri: 14 günlük, 3 milyon olay (aynı grup kodu her seferinde aynı veriyi üretir)
-docker compose exec araclar python araclar/uretici.py --grup <grupkodu> --sablon log --toplu 3000000 --gun 14
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --toplu 3000000 --gun 14
 
 # Temizleme → join → KVKK → Parquet → Delta → iki toplu soru → explain → çarpıklık ölçümü
 docker compose exec spark spark-submit is/toplu_log.py
@@ -76,7 +82,7 @@ docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server loca
 # Terminal 1 — önce akış işi ("▶ başladı" yazınca üreticiyi başlatın)
 docker compose exec spark spark-submit is/akis_log.py --cikti delta --watermark "<süre>" --esik <eşik>
 # Terminal 2
-docker compose exec araclar python araclar/uretici.py --grup <grupkodu> --sablon log --hiz 50
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50
 ```
 
 Deneyler (her deneyin `--deney` adı ayrıdır):
@@ -84,9 +90,9 @@ Deneyler (her deneyin `--deney` adı ayrıdır):
 ```bash
 # Watermark deneyi — aynı süre, iki geç veri oranı
 docker compose exec spark spark-submit is/akis_log.py --deney kart --sure 480
-docker compose exec araclar python araclar/uretici.py --grup <grupkodu> --sablon log --hiz 50 --sure 300
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300
 docker compose exec spark spark-submit is/akis_log.py --deney gec30 --sure 480 --aciklama gec-orani=0.3
-docker compose exec araclar python araclar/uretici.py --grup <grupkodu> --sablon log --hiz 50 --sure 300 --gec-orani 0.3
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300 --gec-orani 0.3
 
 # Yeniden başlatma deneyi — çalışırken Ctrl+C, aynı komutla yeniden başlatın, sonra kontrol edin
 docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney yb
@@ -98,7 +104,7 @@ docker compose exec spark spark-submit is/akis_kontrol.py --deney yb --gonderile
 ```bash
 docker compose stop kafka      # akış işi ve üretici ne yapıyor? → kanit/kirilma-deneyi-*.txt
 docker compose start kafka
-docker compose exec araclar python araclar/uretici.py --grup <grupkodu> --sablon log --hiz <tepe hız>
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz <tepe hız>
 ```
 
 ## 6. Kanıtlar (`kanit/`)
