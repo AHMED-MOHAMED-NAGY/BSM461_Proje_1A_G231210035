@@ -1,0 +1,20 @@
+﻿10.138.230.46	{"olay_zamani": "2026-12-02T18:14:33.679Z", "ip": "10.138.230.46", "yontem": "GET", "yol": "/hesabim", "durum": 304, "bayt": 10633, "sure_ms": 79.3, "ajan": "Mozilla/5.0 (Macintosh)"}
+10.170.248.198	{"olay_zamani": "2026-12-02T18:14:34.680Z", "ip": "10.170.248.198", "yontem": "GET", "yol": "/static/app.js", "durum": 200, "bayt": 14949, "sure_ms": 51.1, "ajan": "Mozilla/5.0 (Android 14)"}
+10.91.225.42	{"olay_zamani": "2026-12-02T18:14:35.681Z", "ip": "10.91.225.42", "yontem": "GET", "yol": "/odeme", "durum": 200, "bayt": 278, "sure_ms": 99.2, "ajan": "Mozilla/5.0 (Macintosh)"}
+10.165.215.126	{"olay_zamani": "2026-12-02T18:14:36.681Z", "ip": "10.165.215.126", "yontem": "GET", "yol": "/kampanya", "durum": 200, "bayt": 10170, "sure_ms": 302.0, "ajan": "Mozilla/5.0 (Android 14)"}
+10.8.81.201	{"olay_zamani": "2026-12-02T18:14:36.681Z", "ip": "10.8.81.201", "yontem": "GET", "yol": "/api/arama", "durum": 200, "bayt": 6842, "sure_ms": 62.7, "ajan": "Mozilla/5.0 (iPhone)"}
+10.170.248.198	{"olay_zamani": "2026-12-02T18:14:37.682Z", "ip": "10.170.248.198", "yontem": "GET", "yol": "/urun/216", "durum": 200, "bayt": 8444, "sure_ms": 84.9, "ajan": "curl/8.4"}
+10.143.76.125	{"olay_zamani": "2026-12-02T18:14:38.511Z", "ip": "10.143.76.125", "yontem": "GET", "yol": "/urun/371", "durum": 200, "bayt": 3255, "sure_ms": 47.1, "ajan": "curl/8.4"}
+10.73.138.139	{"olay_zamani": "2026-12-02T18:14:40.512Z", "ip": "10.73.138.139", "yontem": "GET", "yol": "/static/logo.png", "durum": 200, "bayt": 1877, "sure_ms": 77.9, "ajan": "Mozilla/5.0 (Android 14)"}
+10.136.153.61	{"olay_zamani": "2026-12-02T18:14:41.513Z", "ip": "10.136.153.61", "yontem": "GET", "yol": "/urunler", "durum": 404, "bayt": 9310, "sure_ms": 236.9, "ajan": "Mozilla/5.0 (iPhone)"}
+10.170.248.198	{"olay_zamani": "2026-12-02T18:14:42.513Z", "ip": "10.170.248.198", "yontem": "GET", "yol": "/static/app.js", "durum": 200, "bayt": 5168, "sure_ms": 6.8, "ajan": "Mozilla/5.0 (Macintosh)"}
+10.27.252.91	{"olay_zamani": "2026-12-02T18:14:33.679Z", "ip": "10.27.252.91", "yontem": "GET", "yol": "/yardim", "durum": 200, "bayt": 3942, "sure_ms": 37.9, "ajan": "Mozilla/5.0 (Android 14)"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:33.679Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/urun/463", "durum": 304, "bayt": 5621, "sure_ms": 28.9, "ajan": "Googlebot/2.1"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:33.679Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/urun/45", "durum": 200, "bayt": 32915, "sure_ms": 173.3, "ajan": "curl/8.4"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:34.680Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/", "durum": 200, "bayt": 3854, "sure_ms": 19.6, "ajan": "Mozilla/5.0 (iPhone)"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:34.680Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/api/stok/360", "durum": 200, "bayt": 409, "sure_ms": 49.3, "ajan": "Mozilla/5.0 (Android 14)"}
+10.18.107.224	{"olay_zamani": "2026-12-02T18:14:34.680Z", "ip": "10.18.107.224", "yontem": "GET", "yol": "/urun/65", "durum": 200, "bayt": 9004, "sure_ms": 74.9, "ajan": "Googlebot/2.1"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:35.680Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/urun/190", "durum": 200, "bayt": 206, "sure_ms": 41.9, "ajan": "curl/8.4"}
+10.179.84.195	{"olay_zamani": "2026-12-02T18:14:35.681Z", "ip": "10.179.84.195", "yontem": "GET", "yol": "/urun/41", "durum": 200, "bayt": 12244, "sure_ms": 35.7, "ajan": "curl/8.4"}
+10.3.80.50	{"olay_zamani": "2026-12-02T18:14:36.681Z", "ip": "10.3.80.50", "yontem": "GET", "yol": "/urun/317", "durum": 200, "bayt": 1031, "sure_ms": 16.3, "ajan": "curl/8.4"}
+10.56.157.74	{"olay_zamani": "2026-12-02T18:14:36.681Z", "ip": "10.56.157.74", "yontem": "POST", "yol": "/kampanya", "durum": 200, "bayt": 12028, "sure_ms": 7.9, "ajan": "Mozilla/5.0 (iPhone)"}

@@ -1,0 +1,9 @@
+﻿CONTAINER           REPOSITORY                                      TAG                                     PLATFORM            IMAGE ID            SIZE                CREATED
+bsm461-araclar      bsm461-araclar                                  2                                       linux/amd64         a912db948ecd        223MB               13 minutes ago
+bsm461-es           docker.elastic.co/elasticsearch/elasticsearch   8.15.3                                  linux/amd64         01c1732062b4        672MB               5 minutes ago
+bsm461-kafka        apache/kafka                                    4.0.0                                   linux/amd64         3f7b939115cd        230MB               9 minutes ago
+bsm461-kibana       docker.elastic.co/kibana/kibana                 8.15.3                                  linux/amd64         43dffccc4085        413MB               5 minutes ago
+bsm461-mongo        mongo                                           7.0                                     linux/amd64         41e8195b2791        301MB               7 minutes ago
+bsm461-s3           chrislusf/seaweedfs                             4.48                                    linux/amd64         4e61d15fd359        194MB               10 minutes ago
+bsm461-s3-kur       bsm461-araclar                                  2                                       linux/amd64         a912db948ecd        223MB               13 minutes ago
+bsm461-spark        apache/spark                                    3.5.3-scala2.12-java17-python3-ubuntu   linux/amd64         a1f2c9dcecb3        657MB               6 minutes ago

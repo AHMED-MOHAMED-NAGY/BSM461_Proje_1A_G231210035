@@ -1,0 +1,7 @@
+zaman,is,olcum,deger,birim,aciklama
+2026-12-02 18:16:33,asama1,ilk1_ip_payi,25.53,%,"3000 ileti, IP=10.179.84.195 (766 adet)"
+2026-12-02 18:16:33,asama1,ilk5_ip_payi,49.1,%,3000 ileti (1473 adet)
+2026-12-02 18:16:33,asama1,gec_olay_orani,0.9,%,27/3000 ileti (>=5s gecikme)
+2026-12-02 18:16:33,asama1,en_buyuk_gecikme_sn,118.4,s,3000 ileti
+2026-12-02 18:16:33,asama1,tekrar_olay_orani,0.07,%,2/3000 fazladan tekrar
+2026-12-02 18:16:33,asama1,kirli_kayit_orani,0.27,%,8/3000 eksik/boş alanlı kayıt
