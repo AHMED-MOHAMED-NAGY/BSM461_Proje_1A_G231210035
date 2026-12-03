@@ -1,0 +1,137 @@
+== Physical Plan ==
+AdaptiveSparkPlan (20)
++- Project (19)
+   +- BroadcastHashJoin LeftOuter BuildRight (18)
+      :- Project (14)
+      :  +- Project (13)
+      :     +- Filter (12)
+      :        +- InMemoryTableScan (1)
+      :              +- InMemoryRelation (2)
+      :                    +- AdaptiveSparkPlan (11)
+                              +- == Final Plan ==
+                                 * HashAggregate (7)
+                                 +- ShuffleQueryStage (6), Statistics(sizeInBytes=462.1 MiB, rowCount=2.99E+6)
+                                    +- Exchange (5)
+                                       +- * HashAggregate (4)
+                                          +- Scan json  (3)
+                              +- == Initial Plan ==
+                                 HashAggregate (10)
+                                 +- Exchange (9)
+                                    +- HashAggregate (8)
+                                       +- Scan json  (3)
+      +- BroadcastExchange (17)
+         +- Filter (16)
+            +- Scan csv  (15)
+
+
+(1) InMemoryTableScan
+Output [8]: [ajan#7, bayt#5L, durum#4, ip#1, olay_zamani#0, sure_ms#6, yol#3, yontem#2]
+Arguments: [ajan#7, bayt#5L, durum#4, ip#1, olay_zamani#0, sure_ms#6, yol#3, yontem#2], [isnotnull(olay_zamani#0), isnotnull(ip#1), isnotnull(yol#3), isnotnull(durum#4), isnotnull(sure_ms#6)]
+
+(2) InMemoryRelation
+Arguments: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@115d50c0,StorageLevel(disk, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3], functions=[], output=[olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8])
+   +- ShuffleQueryStage 0
+      +- Exchange hashpartitioning(ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3, 8), ENSURE_REQUIREMENTS, [plan_id=115]
+         +- *(1) HashAggregate(keys=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, knownfloatingpointnormalized(normalizenanandzero(sure_ms#6)) AS sure_ms#6, durum#4, ajan#7, yol#3], functions=[], output=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3])
+            +- FileScan json [olay_zamani#0,ip#1,yontem#2,yol#3,durum#4,bayt#5L,sure_ms#6,ajan#7,tarih#8] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/log], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<olay_zamani:string,ip:string,yontem:string,yol:string,durum:int,bayt:bigint,sure_ms:double...
++- == Initial Plan ==
+   HashAggregate(keys=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3], functions=[], output=[olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8])
+   +- Exchange hashpartitioning(ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3, 8), ENSURE_REQUIREMENTS, [plan_id=84]
+      +- HashAggregate(keys=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, knownfloatingpointnormalized(normalizenanandzero(sure_ms#6)) AS sure_ms#6, durum#4, ajan#7, yol#3], functions=[], output=[ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3])
+         +- FileScan json [olay_zamani#0,ip#1,yontem#2,yol#3,durum#4,bayt#5L,sure_ms#6,ajan#7,tarih#8] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://ham/log], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<olay_zamani:string,ip:string,yontem:string,yol:string,durum:int,bayt:bigint,sure_ms:double...
+,None)
+
+(3) Scan json 
+Output [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/log]
+ReadSchema: struct<olay_zamani:string,ip:string,yontem:string,yol:string,durum:int,bayt:bigint,sure_ms:double,ajan:string>
+
+(4) HashAggregate [codegen id : 1]
+Input [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+Keys [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, knownfloatingpointnormalized(normalizenanandzero(sure_ms#6)) AS sure_ms#6, durum#4, ajan#7, yol#3]
+Functions: []
+Aggregate Attributes: []
+Results [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+
+(5) Exchange
+Input [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Arguments: hashpartitioning(ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3, 8), ENSURE_REQUIREMENTS, [plan_id=115]
+
+(6) ShuffleQueryStage
+Output [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Arguments: 0
+
+(7) HashAggregate [codegen id : 2]
+Input [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Keys [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Functions: []
+Aggregate Attributes: []
+Results [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+
+(8) HashAggregate
+Input [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+Keys [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, knownfloatingpointnormalized(normalizenanandzero(sure_ms#6)) AS sure_ms#6, durum#4, ajan#7, yol#3]
+Functions: []
+Aggregate Attributes: []
+Results [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+
+(9) Exchange
+Input [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Arguments: hashpartitioning(ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3, 8), ENSURE_REQUIREMENTS, [plan_id=84]
+
+(10) HashAggregate
+Input [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Keys [9]: [ip#1, bayt#5L, tarih#8, olay_zamani#0, yontem#2, sure_ms#6, durum#4, ajan#7, yol#3]
+Functions: []
+Aggregate Attributes: []
+Results [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+
+(11) AdaptiveSparkPlan
+Output [9]: [olay_zamani#0, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#8]
+Arguments: isFinalPlan=true
+
+(12) Filter
+Input [8]: [ajan#7, bayt#5L, durum#4, ip#1, olay_zamani#0, sure_ms#6, yol#3, yontem#2]
+Condition : ((((isnotnull(olay_zamani#0) AND isnotnull(ip#1)) AND isnotnull(yol#3)) AND isnotnull(durum#4)) AND isnotnull(sure_ms#6))
+
+(13) Project
+Output [8]: [cast(olay_zamani#0 as timestamp) AS olay_zamani#721, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7]
+Input [8]: [ajan#7, bayt#5L, durum#4, ip#1, olay_zamani#0, sure_ms#6, yol#3, yontem#2]
+
+(14) Project
+Output [14]: [olay_zamani#721, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, cast(olay_zamani#721 as date) AS tarih#731, hour(from_utc_timestamp(olay_zamani#721, Europe/Istanbul), Some(UTC)) AS tr_saat#741, (((dayofweek(cast(from_utc_timestamp(olay_zamani#721, Europe/Istanbul) as date)) + 5) % 7) + 1) AS tr_gun#752, regexp_replace(yol#3, /[0-9]+$, /{id}, 1) AS yol_kalip#764, (durum#4 >= 500) AS hata_5xx#777, RLIKE(lower(ajan#7), bot|curl|spider|crawl) AS bot#791]
+Input [8]: [olay_zamani#721, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7]
+
+(15) Scan csv 
+Output [3]: [ip#715, ulke#716, kurum_turu#717]
+Batched: false
+Location: InMemoryFileIndex [s3a://ham/boyut/log/ip_bilgisi.csv]
+PushedFilters: [IsNotNull(ip)]
+ReadSchema: struct<ip:string,ulke:string,kurum_turu:string>
+
+(16) Filter
+Input [3]: [ip#715, ulke#716, kurum_turu#717]
+Condition : isnotnull(ip#715)
+
+(17) BroadcastExchange
+Input [3]: [ip#715, ulke#716, kurum_turu#717]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=253]
+
+(18) BroadcastHashJoin
+Left keys [1]: [ip#1]
+Right keys [1]: [ip#715]
+Join type: LeftOuter
+Join condition: None
+
+(19) Project
+Output [17]: [olay_zamani#721, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#731, tr_saat#741, tr_gun#752, yol_kalip#764, hata_5xx#777, bot#791, coalesce(ulke#716, bilinmiyor) AS ulke#823, coalesce(kurum_turu#717, bilinmiyor) AS kurum_turu#840, regexp_replace(ip#1, \.\d+$, .0, 1) AS ip_ag#857, substring(sha2(cast(concat(ip#1, 3c0609ac813b8b06c75968e53b103aa2b75567e49623b726f4390f5b457c989a) as binary), 256), 1, 16) AS ip_takma#875]
+Input [17]: [olay_zamani#721, ip#1, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#731, tr_saat#741, tr_gun#752, yol_kalip#764, hata_5xx#777, bot#791, ip#715, ulke#716, kurum_turu#717]
+
+(20) AdaptiveSparkPlan
+Output [17]: [olay_zamani#721, yontem#2, yol#3, durum#4, bayt#5L, sure_ms#6, ajan#7, tarih#731, tr_saat#741, tr_gun#752, yol_kalip#764, hata_5xx#777, bot#791, ulke#823, kurum_turu#840, ip_ag#857, ip_takma#875]
+Arguments: isFinalPlan=false
+
+

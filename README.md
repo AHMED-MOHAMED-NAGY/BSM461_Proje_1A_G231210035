@@ -18,6 +18,7 @@ MongoDB (servis deposu) · Elasticsearch + Kibana (arama ve pano).
 1. `araclar/Dockerfile`'a grafikler için `matplotlib==3.9.2` eklendi (`pip install` satırına). İmajı yeniden kurmak için: `docker compose build araclar`.
 2. `docker-compose.yml` içinde `s3` (SeaweedFS) sağlık kontrolü `http://localhost:9333/cluster/status` yerine `http://127.0.0.1:9333/cluster/status` olarak güncellendi. **Neden:** Windows WSL 2'de `networkingMode=mirrored` açıkken kapsayıcı içinde `localhost` önce IPv6 (`::1`) adresine çözümleniyor, SeaweedFS ise IPv4 dinlediği için sağlık kontrolü `Connection refused` veriyordu. `127.0.0.1` bütün ortamlarda çalışır.
 3. KVKK gereği `KVKK_TUZ` sabit değeri koddan (`is/ortak_log.py`) kaldırıldı; `.env` dosyasından (`docker-compose.yml` → `spark` servisi) okunur. Açık depoda yalnızca `.env.example` yer alır.
+4. Toplu hat grubun kararlarına göre değişti: `is/toplu_log.py` — T1'e haftanın günü, T2'ye en üst %1 IP payı, A1 eşiği için 5 dakikalık pencere ölçümü, `--ui-bekle`; varsayılanlar `--join broadcast` ve `--kodek zstd`. `is/bicim_deneyi.py` — `--sira` (kodek deneme sırası). `analiz/grafikler.py` — Şekil 1b (haftanın günü) ve Şekil 5 (IP payı).
 
 ## 1. Ortamı kurun ve doğrulayın
 
@@ -42,23 +43,31 @@ docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sab
 # Ham veri: 14 günlük, 3 milyon olay (aynı grup kodu her seferinde aynı veriyi üretir)
 docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --toplu 3000000 --gun 14
 
-# Temizleme → join → KVKK → Parquet → Delta → iki toplu soru → explain → çarpıklık ölçümü
+# Kitin iskelet işi (Adım 6.2, bir kez). DİKKAT: ham IP'yi işlenmiş katmana ve Delta'ya yazar.
+# Delta geçmişinde ham IP'li sürüm kalmasın diye toplu_log.py'den önce s3://tablolar/log/ silinmelidir
+# (raporda Bölüm 5.3); toplu_log.py işlenmiş katmanın üzerine zaten KVKK'lı hâlini yazar.
+docker compose exec spark spark-submit is/toplu_is.py --sablon log
+
+# Temizleme → join → KVKK → Parquet → Delta → iki toplu soru → explain → çarpıklık → A1 eşiği
+# Varsayılanlar grubun kararlarıdır: --join broadcast (Z5), --kodek zstd (Z2), tarih başına tek dosya (Z4)
 docker compose exec spark spark-submit is/toplu_log.py
 
 # Deneyler (sonuçlar kanit/olcumler.csv'ye eklenir)
-docker compose exec spark spark-submit is/toplu_log.py --join sortmerge       # Z5: performans kararı (önce)
-docker compose exec spark spark-submit is/toplu_log.py --join broadcast       # Z5: performans kararı (sonra)
+docker compose exec spark spark-submit is/toplu_log.py --join sortmerge --ui-bekle 60   # Z5: önce (UI 60 s açık kalır)
+docker compose exec spark spark-submit is/toplu_log.py --join broadcast --ui-bekle 90   # Z5: sonra
 docker compose exec spark spark-submit is/toplu_log.py --birlestirme-yok      # Z4: küçük dosya problemi
 docker compose exec spark spark-submit is/toplu_log.py                         # son hâl (varsayılan ayarlar)
 docker compose exec spark spark-submit is/bicim_deneyi.py                      # Z2: JSON ↔ Parquet, 3 kodek
+docker compose exec spark spark-submit is/bicim_deneyi.py --sira gzip,zstd,snappy --tekrar 5   # ters sıra (JVM ısınması)
 
-# Tablo biçimi (Z7)
+# Tablo biçimi (Z7) — son hâl toplu_log.py'den SONRA
 docker compose exec spark spark-submit is/delta_deney.py ikinci-yazma
 docker compose exec spark spark-submit is/delta_deney.py gecmis
 docker compose exec spark spark-submit is/delta_deney.py hazirla
-docker compose exec spark spark-submit is/delta_deney.py kes-delta             # "YAZMA BAŞLADI" → Ctrl+C
-docker compose exec spark spark-submit is/delta_deney.py kes-parquet           # "YAZMA BAŞLADI" → Ctrl+C
+docker compose exec spark spark-submit is/delta_deney.py kes-delta             # "YAZMA BAŞLADI" → ~10 s sonra Ctrl+C
+docker compose exec spark spark-submit is/delta_deney.py kes-parquet           # "YAZMA BAŞLADI" → ~10 s sonra Ctrl+C
 docker compose exec spark spark-submit is/delta_deney.py kontrol
+# Not: 3 s'de kesince ikisi de sağlam kaldı (yazma eski dosyaları silme noktasına gelmemişti); ~10 s'de kesin.
 
 # Grafikler (Z10)
 docker compose exec araclar python analiz/grafikler.py
@@ -115,6 +124,7 @@ docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon
 | `senaryo.txt` | senaryo kartı |
 | `olcumler.csv` | bütün ölçümler — işler buraya kendiliğinden ekler |
 | `explain-1-zenginlestirme-*.txt` · `explain-2-hata-yollari.txt` | fiziksel planlar |
+| `explain-yorum.md` | planların düğüm düğüm yorumu (her Exchange neden orada, PushedFilters) |
 | `spark-ui-*.png` | Spark UI: aşamalar, görev süresi dağılımı |
 | `kirilma-deneyi.*` | Z11 deneylerinin günlükleri ve ekran görüntüleri |
 

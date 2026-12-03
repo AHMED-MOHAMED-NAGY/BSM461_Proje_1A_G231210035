@@ -29,7 +29,11 @@ KODEKLER = ["snappy", "zstd", "gzip"]
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--tekrar", type=int, default=3)
+ap.add_argument("--sira", default=",".join(KODEKLER),
+                help="kodeklerin deneme sırası (ör. gzip,zstd,snappy) — ilk denenen kodek JVM ısınmasını öder; "
+                     "sırayı ters çevirip tekrar ölçmek bu etkiyi ayırır")
 a = ap.parse_args()
+KODEKLER = [k.strip() for k in a.sira.split(",") if k.strip() in KODEKLER]
 
 spark = SparkSession.builder.appName("bicim-deneyi").getOrCreate()
 oturum_ayarla(spark)
@@ -65,14 +69,15 @@ for kodek in KODEKLER:
     t0 = time.perf_counter()
     json_df.repartition("tarih").write.mode("overwrite").option("compression", kodek) \
         .partitionBy("tarih").parquet(yol)
-    olcum_yaz(IS, f"yazma_suresi_{kodek}", round(time.perf_counter() - t0, 2), "s")
+    olcum_yaz(IS, f"yazma_suresi_{kodek}", round(time.perf_counter() - t0, 2), "s", f"sıra={a.sira}")
     p_bayt, p_dosya = dosya_ozeti(spark, yol, ".parquet")
     olcum_yaz(IS, f"boyut_parquet_{kodek}", mb(p_bayt), "MB",
               f"{p_dosya} dosya · JSON'un %{100 * p_bayt / max(j_bayt, 1):.1f}'i")
     pq = spark.read.parquet(yol)
     for ad, sorgu in (("s1", s1), ("s2", s2)):
         ort, tum = sure_olc(lambda: calistir(sorgu(pq)), a.tekrar)
-        olcum_yaz(IS, f"{ad}_suresi_parquet_{kodek}", round(ort, 2), "s", f"süreler={[round(x, 2) for x in tum]}")
+        olcum_yaz(IS, f"{ad}_suresi_parquet_{kodek}", round(ort, 2), "s",
+                  f"sıra={a.sira} · süreler={[round(x, 2) for x in tum]}")
 
 print("\n✓ Bitti — sonuçlar kanit/olcumler.csv'de. Pushdown kanıtı: kanit/explain-2-hata-yollari.txt "
       "(PushedFilters, ReadSchema)")

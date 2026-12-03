@@ -67,6 +67,22 @@ dip = min(range(len(istek)), key=istek.__getitem__)
 print(f"     bulgu taslağı: en yoğun saat {saat[tepe]:02d}:00 ({istek[tepe]:,.0f} istek/gün), en sakin "
       f"{saat[dip]:02d}:00 ({istek[dip]:,.0f}) → tepe ÷ dip = {istek[tepe] / max(istek[dip], 1):.1f}")
 
+# ── Grafik 1b — T1: haftanın gününe göre günlük ortalama istek ─────────────
+if os.path.exists(os.path.join(VERI, "t1_haftagunu_trafik.csv")):
+    GUN = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+    tg = sorted(oku("t1_haftagunu_trafik.csv"), key=lambda r: int(r["tr_gun"]))
+    gunler = [GUN[int(r["tr_gun"]) - 1] for r in tg]
+    g_istek = [float(r["gunluk_ort_istek"]) for r in tg]
+    fig, ax = plt.subplots(figsize=(6, 3.4))
+    ax.bar(gunler, g_istek, color=SERI, width=0.6)
+    ax.set_ylabel("Günlük ortalama istek")
+    ax.grid(axis="x", visible=False)
+    baslik(ax, "Şekil 1b — Haftanın gününe göre trafik", "O gün (Türkiye saati) gelen ortalama istek sayısı")
+    kaydet(fig, "grafik-1b-haftagunu-trafik.png")
+    print(f"     bulgu taslağı: en yoğun gün {gunler[g_istek.index(max(g_istek))]} ({max(g_istek):,.0f}), en sakin "
+          f"{gunler[g_istek.index(min(g_istek))]} ({min(g_istek):,.0f}) → fark %"
+          f"{100 * (max(g_istek) - min(g_istek)) / max(min(g_istek), 1):.1f}")
+
 # ── Grafik 2 — T1: saat başına 5xx oranı (A1 alarm eşiğinin dayanağı) ───────
 oran = [100 * float(r["oran_5xx"]) for r in t1]
 fig, ax = plt.subplots(figsize=(8, 3.6))
@@ -102,13 +118,38 @@ t3 = sorted(oku("t2_bot_kurum.csv"), key=lambda r: -float(r["bot_orani"] or 0))
 kurum = [r["kurum_turu"] for r in t3]
 bot = [100 * float(r["bot_orani"] or 0) for r in t3]
 fig, ax = plt.subplots(figsize=(6, 3.4))
-ax.bar(kurum, bot, color=SERI, width=0.6)
-for x, y in zip(kurum, bot):
+konum = list(range(len(kurum)))           # metin x değeriyle annotate bu matplotlib sürümünde hata veriyor
+ax.bar(konum, bot, color=SERI, width=0.6)
+for x, y in zip(konum, bot):
     ax.annotate(f"%{y:.1f}", (x, y), textcoords="offset points", xytext=(0, 4), ha="center", fontsize=9,
                 color=VURGU)
+ax.set_xticks(konum, kurum)
 ax.set_ylabel("Bot trafiği (%)")
 ax.grid(axis="x", visible=False)
 baslik(ax, "Şekil 4 — IP'nin kurum türüne göre bot oranı", "ip_bilgisi.csv ile birleştirilmiş istekler")
 kaydet(fig, "grafik-4-bot-kurum.png")
 print(f"     bulgu taslağı: bot oranı en yüksek kurum türü '{kurum[0]}' (%{bot[0]:.1f}), en düşük "
       f"'{kurum[-1]}' (%{bot[-1]:.1f})")
+
+# ── Grafik 5 — T2: trafiği kim üretiyor? En çok istek yapan IP'lerin birikimli payı ──
+if os.path.exists(os.path.join(VERI, "t2_ip_ilk50.csv")):
+    ipler = oku("t2_ip_ilk50.csv")
+    toplam = sum(int(r["istek"]) for r in t1)          # bütün istekler (T1'in saat toplamı)
+    birikimli, s = [], 0
+    for r in ipler:
+        s += int(r["istek"])
+        birikimli.append(100 * s / toplam)
+    sira = list(range(1, len(birikimli) + 1))
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    ax.plot(sira, birikimli, color=SERI, linewidth=2, marker="o", markersize=3)
+    for k in (1, 5, 20):
+        if k <= len(birikimli):
+            ax.annotate(f"ilk {k}: %{birikimli[k - 1]:.1f}", (k, birikimli[k - 1]), textcoords="offset points",
+                        xytext=(6, -12), fontsize=9, color=VURGU)
+    ax.set_ylim(0, 100)
+    ax.set_xlabel("En çok istek yapan IP sayısı (ip_takma)")
+    ax.set_ylabel("Bütün isteklerin payı (%)")
+    baslik(ax, "Şekil 5 — Trafiği kim üretiyor?", "En çok istek yapan IP'lerin birikimli trafik payı")
+    kaydet(fig, "grafik-5-ip-payi.png")
+    print(f"     bulgu taslağı: ilk 1 IP %{birikimli[0]:.1f}, ilk 20 IP (= IP'lerin %1'i) "
+          f"%{birikimli[min(19, len(birikimli) - 1)]:.1f} — trafik birkaç IP'de toplanmış")

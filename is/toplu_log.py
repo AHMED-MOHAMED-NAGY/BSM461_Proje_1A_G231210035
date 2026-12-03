@@ -5,9 +5,11 @@ ham JSON (S3) → kirli/tekrar sayımı → temizleme (karantina) → zenginleş
 → KVKK (ham IP işlenmiş katmana geçmez) → Parquet (tarih bölümlü) → Delta tablosu
 → iki toplu soru + explain() → çarpıklık ölçümü → servis deposu için özet tablo
 
-Toplu sorular (TODO: kendi sorularınızla değiştirebilirsiniz; Adım 3):
-  T1) Günün saatine göre trafik nasıl değişiyor? (Türkiye saati: istek sayısı, 5xx oranı, ortalama süre)
-  T2) En çok 5xx hatası üreten yollar hangileri ve bot trafiğinin oranı ne? (IP'nin kurum türüne göre)
+Toplu sorular (grubun Aşama 1 K3 kararı):
+  T1) Günün saatine ve haftanın gününe göre trafik nasıl değişiyor? (Türkiye saati: istek sayısı, 5xx oranı,
+      ortalama süre — bot oranı T2'de, tekrar etmesin diye burada yok)
+  T2) Trafiği kim üretiyor? En üst %1 IP'nin trafik payı + kurum türüne göre bot oranı
+      (ve en çok 5xx üreten yollar)
 
 Çalıştırma (önce toplu veri üretin):
   docker compose exec araclar python araclar/uretici.py --grup <kodunuz> --sablon log --toplu 3000000 --gun 14
@@ -34,7 +36,7 @@ from pyspark.sql import SparkSession, functions as F
 
 from ortak_log import (ALANLAR, ANALIZ_VERI, BOYUT_IP, HAM, KARANTINA, KRITIK, KVKK_TUZ, PARQUET, SEMA,
                        SONUC, TABLO, bot_mu, calistir, dosya_ozeti, explain_kaydet, kucuk_csv, mb,
-                       olcum_yaz, oturum_ayarla, sure_olc, tr_saat, yol_kalibi)
+                       olcum_yaz, oturum_ayarla, sure_olc, tr_haftagunu, tr_saat, tr_tarih, yol_kalibi)
 
 IS = "toplu_log"
 
@@ -86,12 +88,15 @@ def bolum_dengesi(df, anahtar, bolum=8, tuz=0):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--join", default="otomatik", choices=["otomatik", "broadcast", "sortmerge"],
+    # Varsayılanlar grubun Aşama 2 kararlarıdır: join=broadcast (Z5), kodek=zstd (Z2)
+    ap.add_argument("--join", default="broadcast", choices=["otomatik", "broadcast", "sortmerge"],
                     help="ip_bilgisi join stratejisi (Z5 deneyi)")
     ap.add_argument("--shuffle", type=int, default=None, help="spark.sql.shuffle.partitions (varsayılan: 8)")
     ap.add_argument("--tekrar", type=int, default=3, help="süre ölçümlerinde tekrar sayısı (en az 3)")
-    ap.add_argument("--kodek", default="snappy", choices=["snappy", "zstd", "gzip"], help="Parquet sıkıştırması")
+    ap.add_argument("--kodek", default="zstd", choices=["snappy", "zstd", "gzip"], help="Parquet sıkıştırması")
     ap.add_argument("--birlestirme-yok", action="store_true", help="tarih başına tek dosyada birleştirme (Z4 deneyi)")
+    ap.add_argument("--ui-bekle", type=int, default=0,
+                    help="iş bitince Spark UI'ı (localhost:4040) bu kadar saniye açık tut — ekran görüntüsü için")
     a = ap.parse_args()
 
     spark = SparkSession.builder.appName(f"toplu-log-{a.join}").getOrCreate()
@@ -144,6 +149,7 @@ def main():
               .withColumn("olay_zamani", F.to_timestamp("olay_zamani"))
               .withColumn("tarih", F.to_date("olay_zamani"))
               .withColumn("tr_saat", tr_saat(F.col("olay_zamani")))
+              .withColumn("tr_gun", tr_haftagunu(F.col("olay_zamani")))
               .withColumn("yol_kalip", yol_kalibi(F.col("yol")))
               .withColumn("hata_5xx", F.col("durum") >= 500)
               .withColumn("bot", bot_mu(F.col("ajan")))
@@ -181,20 +187,44 @@ def main():
     tablo = spark.read.format("delta").load(TABLO)
     gun_sayisi = tablo.select("tarih").distinct().count()
 
-    # ── 8. Toplu soru T1: saatlik trafik deseni ─────────────────────────────
-    baslik("8. T1 — Günün saatine göre trafik (Türkiye saati)")
+    # ── 8. Toplu soru T1: saat ve haftanın günü deseni ──────────────────────
+    baslik("8. T1 — Günün saatine ve haftanın gününe göre trafik (Türkiye saati)")
     t1 = (tablo.groupBy("tr_saat")
           .agg(F.count("*").alias("istek"),
                F.round(F.avg(F.col("hata_5xx").cast("int")), 4).alias("oran_5xx"),
-               F.round(F.avg("sure_ms"), 1).alias("ort_sure_ms"),
-               F.round(F.avg(F.col("bot").cast("int")), 4).alias("bot_orani"))
+               F.round(F.avg("sure_ms"), 1).alias("ort_sure_ms"))
           .withColumn("gunluk_ort_istek", F.round(F.col("istek") / F.lit(gun_sayisi), 1))
           .orderBy("tr_saat"))
     t1.show(24, truncate=False)
     kucuk_csv(t1, "t1_saatlik_trafik.csv")
 
-    # ── 9. Toplu soru T2: hata üreten yollar + bot oranı ────────────────────
-    baslik("9. T2 — En çok 5xx üreten yollar ve bot oranı")
+    # Haftanın günü: o güne düşen SAAT sayısı ÷ 24 ile böl. Veri UTC gün sınırında başlayıp bittiği için
+    # Türkiye saatinde ilk ve son gün yarım kalır (21 s + 3 s); takvim günü saymak o günü fazla sayar.
+    t1_gun = (tablo.withColumn("tr_tarih", tr_tarih(F.col("olay_zamani")))
+              .groupBy("tr_gun")
+              .agg(F.count("*").alias("istek"),
+                   (F.countDistinct("tr_tarih", "tr_saat") / 24).alias("gun_adedi"),
+                   F.round(F.avg(F.col("hata_5xx").cast("int")), 4).alias("oran_5xx"),
+                   F.round(F.avg("sure_ms"), 1).alias("ort_sure_ms"))
+              .withColumn("gunluk_ort_istek", F.round(F.col("istek") / F.col("gun_adedi"), 1))
+              .orderBy("tr_gun"))
+    t1_gun.show(7, truncate=False)
+    kucuk_csv(t1_gun, "t1_haftagunu_trafik.csv")
+    kucuk_csv(tablo.groupBy("tr_gun", "tr_saat").count().withColumnRenamed("count", "istek")
+              .orderBy("tr_gun", "tr_saat"), "t1_gun_saat.csv")
+
+    # ── 9. Toplu soru T2: trafiği kim üretiyor? ─────────────────────────────
+    baslik("9. T2 — Trafiği kim üretiyor? (en üst %1 IP · bot oranı · 5xx yolları)")
+    ip_say = tablo.groupBy("ip_takma").count()
+    n_ip = ip_say.count()
+    ilk_k = max(1, -(-n_ip // 100))                     # en üst %1 = yukarı yuvarlanmış IP adedi
+    ust = ip_say.orderBy(F.desc("count")).limit(ilk_k).agg(F.sum("count")).first()[0] or 0
+    toplam_istek = tablo.count()
+    olcum_yaz(IS, "t2_farkli_ip", n_ip, "IP", "ip_takma ile (ham IP yok)")
+    olcum_yaz(IS, "t2_ilk_yuzde1_ip_payi", round(100 * ust / max(toplam_istek, 1), 2), "%",
+              f"en çok istek yapan {ilk_k} IP (= %1) bütün isteklerin bu kadarını üretiyor")
+    kucuk_csv(ip_say.orderBy(F.desc("count")).limit(50).withColumnRenamed("count", "istek"), "t2_ip_ilk50.csv")
+
     t2 = (tablo.filter(F.col("durum") >= 500)          # bu filtre Parquet okuyucusuna itilmeli (PushedFilters)
           .groupBy("yol_kalip").agg(F.count("*").alias("hata_5xx"))
           .orderBy(F.desc("hata_5xx")))
@@ -234,6 +264,32 @@ def main():
     olcum_yaz(IS, "carpiklik_ip_takma_tuzlamali_bolum_orani", round(bolum_dengesi(tablo, "ip_takma", tuz=8), 2), "x",
               "8 bölüm · anahtar + 0..7 tuz · en dolu ÷ ortalama")
 
+    # ── 10b. A1 alarm eşiği için normal düzey (akış hattına hazırlık) ───────
+    baslik("10b. A1 eşiği — 5 dakikalık pencerelerde normal 5xx oranı")
+    pencere = (tablo.groupBy(F.window("olay_zamani", "5 minutes"))
+               .agg(F.count("*").alias("istek"), F.avg(F.col("hata_5xx").cast("int")).alias("oran")))
+    # Veride iki ayrı küme var: normal pencereler (%0–%16) ve üreticinin koyduğu kesintiler (%76+).
+    # OLAY sınırı (%50) bu boşluğun ortasıdır; eşik adaylarını bu ayrıma göre sayarız.
+    OLAY = 0.5
+    p = pencere.agg(F.count("*").alias("n"),
+                    F.percentile_approx("oran", 0.5, 10000).alias("medyan"),
+                    F.max(F.when(F.col("oran") < OLAY, F.col("oran"))).alias("normal_en_buyuk"),
+                    F.min(F.when(F.col("oran") >= OLAY, F.col("oran"))).alias("olay_en_kucuk"),
+                    F.sum((F.col("oran") >= OLAY).cast("int")).alias("olay_pencere"),
+                    F.percentile_approx("istek", 0.5, 10000).alias("medyan_istek")).first()
+    olcum_yaz(IS, "a1_pencere_sayisi", p["n"], "pencere", "5 dk · 14 gün")
+    olcum_yaz(IS, "a1_pencere_5xx_medyan", round(100 * p["medyan"], 2), "%", "normal düzey")
+    olcum_yaz(IS, "a1_normal_pencere_en_buyuk", round(100 * p["normal_en_buyuk"], 2), "%",
+              "kesinti dışındaki en yüksek pencere (gece, az istekli pencerelerde gürültü)")
+    olcum_yaz(IS, "a1_kesinti_pencere", p["olay_pencere"], "pencere",
+              f"5xx oranı ≥ %{100 * OLAY:.0f} · en düşüğü %{100 * (p['olay_en_kucuk'] or 0):.1f}")
+    for ad, esik in (("medyan_x2", 2 * p["medyan"]), ("sabit_20", 0.20)):
+        yanlis = pencere.filter((F.col("oran") > esik) & (F.col("oran") < OLAY)).count()
+        yakalanan = pencere.filter(F.col("oran") > esik).count() - yanlis
+        olcum_yaz(IS, f"a1_esik_{ad}", round(100 * esik, 2), "%",
+                  f"yakalanan kesinti penceresi {yakalanan}/{p['olay_pencere']} · yanlış alarm {yanlis} (14 günde)")
+    olcum_yaz(IS, "a1_pencere_medyan_istek", p["medyan_istek"], "istek/5dk", "kitteki toplu verinin normal hızı")
+
     # ── 11. Servis deposu için özet (Z6) ────────────────────────────────────
     baslik("11. Servis özeti → MongoDB'ye yüklenecek (araclar/mongo_log.py)")
     servis = (tablo.groupBy("yol_kalip", "tarih", "tr_saat")
@@ -247,6 +303,9 @@ def main():
 
     tekil.unpersist()
     print(f"\n✓ Bitti. Ölçümler: kanit/olcumler.csv · grafik verisi: {ANALIZ_VERI}")
+    if a.ui_bekle:
+        print(f"  Spark UI {a.ui_bekle} s açık: http://localhost:4040", flush=True)
+        time.sleep(a.ui_bekle)
     spark.stop()
 
 

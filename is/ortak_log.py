@@ -73,6 +73,16 @@ def tr_saat(c):
     return F.hour(F.from_utc_timestamp(c, "Europe/Istanbul"))
 
 
+def tr_haftagunu(c):
+    """UTC zaman damgasından Türkiye saatine göre haftanın günü: 1 = Pazartesi … 7 = Pazar."""
+    return ((F.dayofweek(F.from_utc_timestamp(c, "Europe/Istanbul")) + 5) % 7) + 1
+
+
+def tr_tarih(c):
+    """UTC zaman damgasından Türkiye saatine göre takvim günü (haftanın günü ortalamaları için)."""
+    return F.to_date(F.from_utc_timestamp(c, "Europe/Istanbul"))
+
+
 def oturum_ayarla(spark):
     spark.sparkContext.setLogLevel("WARN")
     spark.conf.set("spark.sql.session.timeZone", "UTC")   # tarih bölümleri üreticinin dizinleriyle (UTC) aynı olsun
