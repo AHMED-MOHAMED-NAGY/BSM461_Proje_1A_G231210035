@@ -21,6 +21,7 @@ MongoDB (servis deposu) · Elasticsearch + Kibana (arama ve pano).
 4. Toplu hat grubun kararlarına göre değişti: `is/toplu_log.py` — T1'e haftanın günü, T2'ye en üst %1 IP payı, A1 eşiği için 5 dakikalık pencere ölçümü, `--ui-bekle`; varsayılanlar `--join broadcast` ve `--kodek zstd`. `is/bicim_deneyi.py` — `--sira` (kodek deneme sırası). `analiz/grafikler.py` — Şekil 1b (haftanın günü) ve Şekil 5 (IP payı).
 5. Akış hattı (Aşama 3): `docker-compose.yml`'de `spark` servisine `spark-checkpoint:/checkpoint` birimi eklendi (akış checkpoint'i yerel diskte — S3'te her yığın 13–23 s sürdü; ilk kez `docker compose up -d` gerekir). `is/akis_log.py` — eşik %20, tetik 2 s, A1'de ayrı uyarı yolu (`a1_alarm` → Kafka `alarmlar`) ve kayıt yolu (`a1_5xx` → Delta, `--kayit-tetik 10 s`), olgun pencere şartı, göreli tepe bayrağı (`--normal-hiz`, `--tepe-carpani`), `--checkpoint`, `--durum-bolum`, yığın süresi / uyarı gecikmesi ölçümleri; A2'de anlık yol (`a2_anlik` → Kafka `yavas_yollar`, update) ve kesin yol (Delta, append, 10 s, `yazilma` sütunu). `is/akis_kontrol.py` — kesin A2 cevabının gecikmesi. Yeni: `is/kafka_bolum_deneyi.py`.
 6. Servis deposu (Aşama 4): `araclar/mongo_log.py` — üçüncü erişim deseni (E3), referans modeliyle karşılaştırma, indeksli ↔ indekssiz ölçüm (incelenen belge sayısıyla), iki kez yükleme kanıtı, `--olcek-gun`. `araclar/es_log.py` — `yol.standart` karşılaştırma alanı, üç yol yöntemi, `dynamic: strict` + ham IP sınaması, yenileme açık ↔ kapalı (`--karsilastir`), Parquet'e göre boyut. Yeni: `araclar/kibana_pano.py`.
+7. Mimari (Aşama 5): `analiz/mimari_sema.py` → `kanit/mimari.png` (Z0 şeması). Grafikler ve şema `analiz/` ve `kanit/` altında depoda.
 
 ## 1. Ortamı kurun ve doğrulayın
 
@@ -46,9 +47,10 @@ docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sab
 docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --toplu 3000000 --gun 14
 
 # Kitin iskelet işi (Adım 6.2, bir kez). DİKKAT: ham IP'yi işlenmiş katmana ve Delta'ya yazar.
-# Delta geçmişinde ham IP'li sürüm kalmasın diye toplu_log.py'den önce s3://tablolar/log/ silinmelidir
-# (raporda Bölüm 5.3); toplu_log.py işlenmiş katmanın üzerine zaten KVKK'lı hâlini yazar.
+# Delta geçmişinde ham IP'li sürüm kalmasın diye hemen ardından s3://tablolar/log/ silinir (raporda Bölüm 5.3);
+# toplu_log.py işlenmiş katmanın üzerine zaten KVKK'lı hâlini yazar.
 docker compose exec spark spark-submit is/toplu_is.py --sablon log
+docker compose exec araclar python -c "import sys; sys.path.insert(0, 'araclar'); from ortak import s3; c = s3(); [c.delete_object(Bucket='tablolar', Key=o['Key']) for p in c.get_paginator('list_objects_v2').paginate(Bucket='tablolar', Prefix='log/') for o in p.get('Contents', [])]; print('s3://tablolar/log/ silindi')"
 
 # Temizleme → join → KVKK → Parquet → Delta → iki toplu soru → explain → çarpıklık → A1 eşiği
 # Varsayılanlar grubun kararlarıdır: --join broadcast (Z5), --kodek zstd (Z2), tarih başına tek dosya (Z4)
@@ -147,12 +149,22 @@ docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney yb -
 docker compose exec spark spark-submit is/akis_kontrol.py --deney yb --gonderilen <üreticinin yazdığı toplam>
 ```
 
-## 5. Kırılma deneyleri (Z11)
+## 5. Kırılma deneyleri (Z11, rapor Bölüm 11)
 
 ```bash
-docker compose stop kafka      # akış işi ve üretici ne yapıyor? → kanit/kirilma-deneyi-*.txt
-docker compose start kafka
-docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz <tepe hız>
+# Deneme 1 — akış işi ve üretici çalışırken Kafka 60 s durur (kanıt: kanit/kirilma-deneyi-kafka.txt)
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney kirilma_kafka --sure 420          # Terminal 1
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300     # Terminal 2
+docker compose stop kafka                                                                                   # 90 s sonra
+docker compose start kafka                                                                                  # 60 s sonra → akış işi düşer
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney kirilma_kafka --sure 150          # aynı komutla yeniden
+docker compose exec spark spark-submit is/akis_kontrol.py --deney kirilma_kafka --gonderilen 15000
+
+# Deneme 2 — toplu iş Parquet yazarken S3 60 s durur (kanıt: kanit/kirilma-deneyi-s3.txt); gerçek tablolar bozulmasın
+# diye iş test klasörlerine yönlendirilir (önce bir kez tam çalıştırın, sonra aynı komutu tekrar çalıştırıp kesin)
+docker compose exec -e LOG_PARQUET=s3a://islenmis/log_kirilma/ -e LOG_TABLO=s3a://tablolar/log_kirilma -e LOG_KARANTINA=s3a://islenmis/log_karantina_kirilma/ -e LOG_SONUC=s3a://islenmis/log_sonuc_kirilma/ -e KANIT=/tmp/kirilma_kanit -e ANALIZ_VERI=/tmp/kirilma_veri spark spark-submit is/toplu_log.py --tekrar 1
+docker compose stop s3                                                                                      # "6. Parquet" satırı görününce
+docker compose start s3                                                                                     # 60 s sonra
 ```
 
 ## 6. Kanıtlar (`kanit/`)
@@ -165,7 +177,9 @@ docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon
 | `explain-1-zenginlestirme-*.txt` · `explain-2-hata-yollari.txt` | fiziksel planlar |
 | `explain-yorum.md` | planların düğüm düğüm yorumu (her Exchange neden orada, PushedFilters) |
 | `spark-ui-*.png` | Spark UI: aşamalar, görev süresi dağılımı |
-| `kirilma-deneyi.*` | Z11 deneylerinin günlükleri ve ekran görüntüleri |
+| `mimari.png` · `surumler.txt` | omurga şeması (Z0, `analiz/mimari_sema.py`) · bileşen sürümleri |
+| `kibana-pano.png` | Kibana panosu (Z9, `araclar/kibana_pano.py`) |
+| `kirilma-deneyi-kafka.txt` · `kirilma-deneyi-s3.txt` | Z11 deneylerinin zaman çizelgesi, günlükleri ve sonuçları |
 
 ## 7. Temizlik
 
