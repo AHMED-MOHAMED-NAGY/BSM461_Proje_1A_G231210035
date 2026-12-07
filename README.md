@@ -19,6 +19,7 @@ MongoDB (servis deposu) · Elasticsearch + Kibana (arama ve pano).
 2. `docker-compose.yml` içinde `s3` (SeaweedFS) sağlık kontrolü `http://localhost:9333/cluster/status` yerine `http://127.0.0.1:9333/cluster/status` olarak güncellendi. **Neden:** Windows WSL 2'de `networkingMode=mirrored` açıkken kapsayıcı içinde `localhost` önce IPv6 (`::1`) adresine çözümleniyor, SeaweedFS ise IPv4 dinlediği için sağlık kontrolü `Connection refused` veriyordu. `127.0.0.1` bütün ortamlarda çalışır.
 3. KVKK gereği `KVKK_TUZ` sabit değeri koddan (`is/ortak_log.py`) kaldırıldı; `.env` dosyasından (`docker-compose.yml` → `spark` servisi) okunur. Açık depoda yalnızca `.env.example` yer alır.
 4. Toplu hat grubun kararlarına göre değişti: `is/toplu_log.py` — T1'e haftanın günü, T2'ye en üst %1 IP payı, A1 eşiği için 5 dakikalık pencere ölçümü, `--ui-bekle`; varsayılanlar `--join broadcast` ve `--kodek zstd`. `is/bicim_deneyi.py` — `--sira` (kodek deneme sırası). `analiz/grafikler.py` — Şekil 1b (haftanın günü) ve Şekil 5 (IP payı).
+5. Akış hattı (Aşama 3): `docker-compose.yml`'de `spark` servisine `spark-checkpoint:/checkpoint` birimi eklendi (akış checkpoint'i yerel diskte — S3'te her yığın 13–23 s sürdü; ilk kez `docker compose up -d` gerekir). `is/akis_log.py` — eşik %20, tetik 2 s, A1'de ayrı uyarı yolu (`a1_alarm` → Kafka `alarmlar`) ve kayıt yolu (`a1_5xx` → Delta, `--kayit-tetik 10 s`), olgun pencere şartı, göreli tepe bayrağı (`--normal-hiz`, `--tepe-carpani`), `--checkpoint`, `--durum-bolum`, yığın süresi / uyarı gecikmesi ölçümleri; A2'de anlık yol (`a2_anlik` → Kafka `yavas_yollar`, update) ve kesin yol (Delta, append, 10 s, `yazilma` sütunu). `is/akis_kontrol.py` — kesin A2 cevabının gecikmesi. Yeni: `is/kafka_bolum_deneyi.py`.
 
 ## 1. Ortamı kurun ve doğrulayın
 
@@ -84,27 +85,63 @@ docker compose exec araclar python araclar/es_log.py                            
 ## 4. Akış hattı
 
 ```bash
-# Konu tasarımı (Z8): <N> bölüm — gerekçesi raporun 8. bölümünde
-docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic web-loglari
-docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic web-loglari --partitions <N>
+# Bölüm sayısı kararının ölçümleri (Z8, rapor 8.1)
+docker compose exec spark spark-submit is/kafka_bolum_deneyi.py          # IP dağılımıyla 1–12 bölümde denge (hesap)
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic bolum-hiz-testi --partitions 1
+docker compose exec kafka /opt/kafka/bin/kafka-producer-perf-test.sh --topic bolum-hiz-testi --num-records 1000000 --record-size 180 --throughput -1 --producer-props bootstrap.servers=localhost:9092 acks=all linger.ms=20 compression.type=lz4
+docker compose exec kafka /opt/kafka/bin/kafka-producer-perf-test.sh --topic bolum-hiz-testi --num-records 1000000 --record-size 180 --throughput -1 --producer-props bootstrap.servers=localhost:9092 acks=1 linger.ms=20 compression.type=lz4
+docker compose exec kafka /opt/kafka/bin/kafka-consumer-perf-test.sh --bootstrap-server localhost:9092 --topic bolum-hiz-testi --messages 2000000 --timeout 60000
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --delete --topic bolum-hiz-testi
 
-# Terminal 1 — önce akış işi ("▶ başladı" yazınca üreticiyi başlatın)
-docker compose exec spark spark-submit is/akis_log.py --cikti delta --watermark "<süre>" --esik <eşik>
+# Konu tasarımı (Z8): 3 bölüm, 3 gün saklama, 1 saatlik segment — gerekçesi raporun 8.1 bölümünde.
+# Üretici konu yoksa onu kendisi 3 bölümle ve varsayılan 7 günlük saklamayla açar; bu yüzden ÖNCE bizim ayarlarla açın
+# (konu varsa önce --delete). Alarmlar ayrı konuya yazılır.
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic web-loglari --partitions 3 --replication-factor 1 --config retention.ms=259200000 --config segment.ms=3600000
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic alarmlar --partitions 1 --replication-factor 1 --config retention.ms=259200000
+docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --topic yavas_yollar --partitions 1 --replication-factor 1 --config retention.ms=259200000
+
+# Terminal 1 — önce akış işi ("Checkpoint:" satırı görününce üreticiyi başlatın)
+# Varsayılanlar grubun kararlarıdır: tetik 2 s, kayıt tetiği 10 s, eşik %20, checkpoint yerel disk, durum 3 bölüm
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney ilk_son
 # Terminal 2
-docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 400
+# Çıktı kontrolü (gönderilen = üreticinin yazdığı "toplam N olay")
+docker compose exec spark spark-submit is/akis_kontrol.py --deney ilk_son --gonderilen <N>
+# Bölüm başına ileti (gerçek denge)
+docker compose exec kafka /opt/kafka/bin/kafka-get-offsets.sh --bootstrap-server localhost:9092 --topic web-loglari
+
+# Gecikme deneyi (rapor 8.2): checkpoint yeri ve durum bölüm sayısı — her biri ayrı --deney adıyla
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney g_s3_b8 --sure 220 --checkpoint s3 --durum-bolum 8
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney g_yerel_b8 --sure 220 --durum-bolum 8
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney g_yerel_b3 --sure 220
+#   (her birinin yanında Terminal 2'de: uretici.py ... --hiz 50 --sure 180)
 ```
 
 Deneyler (her deneyin `--deney` adı ayrıdır):
 
 ```bash
-# Watermark deneyi — aynı süre, iki geç veri oranı
-docker compose exec spark spark-submit is/akis_log.py --deney kart --sure 480
-docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300
-docker compose exec spark spark-submit is/akis_log.py --deney gec30 --sure 480 --aciklama gec-orani=0.3
-docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300 --gec-orani 0.3
+# Tepe yük (rapor 8.2): kitte normal × 4 ve kartın gerçek tepesi
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney tepe200 --sure 290
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 200 --sure 240
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney kart1200 --sure 290 --normal-hiz 300
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 1200 --sure 240
 
-# Yeniden başlatma deneyi — çalışırken Ctrl+C, aynı komutla yeniden başlatın, sonra kontrol edin
-docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney yb
+# Watermark deneyi (rapor 8.3) — aynı süre, iki geç veri oranı; ardından 1 dk'lık watermark'la aynısı
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney kart --sure 360
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney gec30 --sure 360 --aciklama gec-orani=0.3
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300 --gec-orani 0.3
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney wm1 --sure 360 --watermark "1 minute"
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney wm1_gec30 --sure 360 --watermark "1 minute"
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 300 --gec-orani 0.3
+#   her deneyden sonra: docker compose exec spark spark-submit is/akis_kontrol.py --deney <ad> --gonderilen 15000
+
+# Yeniden başlatma deneyi (rapor 8.4) — üretici çalışırken işi öldürün, aynı komutla yeniden başlatın
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney yb                                   # Terminal 1
+docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --hiz 50 --sure 420          # Terminal 2
+docker compose exec spark sh -c "pkill -9 -f 'akis_log.py --cikti delta --deney yb'"                              # 150 s sonra: çökme
+docker compose exec spark spark-submit is/akis_log.py --cikti delta --deney yb --sure 290                        # 15 s sonra: aynı komut
 docker compose exec spark spark-submit is/akis_kontrol.py --deney yb --gonderilen <üreticinin yazdığı toplam>
 ```
 

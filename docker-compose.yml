@@ -95,6 +95,7 @@ services:
       - ./spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
       - ./log4j2.properties:/opt/spark/conf/log4j2.properties:ro
       - spark-ivy:/opt/ivy          # indirilen kütüphaneler (ilk çalıştırmada bir kez)
+      - spark-checkpoint:/checkpoint   # akış checkpoint'i yerel diskte (--checkpoint yerel; rapor Bölüm 8.2)
     depends_on:
       kafka:
         condition: service_healthy
@@ -166,4 +167,5 @@ volumes:
   kafka-veri:
   s3-veri:
   spark-ivy:
+  spark-checkpoint:
   es-veri:

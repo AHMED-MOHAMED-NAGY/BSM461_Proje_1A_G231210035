@@ -52,6 +52,18 @@ olcum_yaz(IS, "a1_iki_kez_yazilan_pencere", a1_cift, "pencere", f"deney={a.deney
 olcum_yaz(IS, "a1_sayilan_olay", a1_sayilan, "olay", f"deney={a.deney}")
 olcum_yaz(IS, "a2_iki_kez_yazilan_pencere", a2_cift, "satır", f"deney={a.deney}")
 olcum_yaz(IS, "a2_commit_sayisi", a2_surum, "sürüm", f"deney={a.deney}")
+if "yazilma" in a2.columns:
+    # Kesin A2 cevabının gecikmesi: dakika penceresi bittikten kaç saniye sonra Delta'ya yazıldı?
+    g = (a2.select("baslangic", (F.col("yazilma").cast("double") - F.col("bitis").cast("double")).alias("g"))
+         .groupBy("baslangic").agg(F.min("g").alias("g")))
+    r = g.agg(F.count("*").alias("n"), F.avg("g").alias("ort"), F.min("g").alias("min"), F.max("g").alias("max"),
+              F.percentile_approx("g", 0.5).alias("medyan")).first()
+    if r["n"]:
+        print(f"A2 kesin cevap gecikmesi (pencere bitişinden yazılmaya): {r['n']} pencere · ortalama {r['ort']:.1f} s "
+              f"· en küçük {r['min']:.1f} s · en büyük {r['max']:.1f} s")
+        olcum_yaz(IS, "a2_kesin_cevap_gecikmesi", round(r["ort"], 1), "s",
+                  f"deney={a.deney} · {r['n']} pencere · pencere bitişinden Delta'ya yazılmaya · medyan "
+                  f"{r['medyan']:.1f} · en küçük {r['min']:.1f} · en büyük {r['max']:.1f} (watermark + kayıt tetiği)")
 if a.gonderilen is not None:
     fark = a.gonderilen - a1_sayilan
     olcum_yaz(IS, "gonderilen_eksi_sayilan", fark, "olay",

@@ -267,3 +267,477 @@ zaman,is,olcum,deger,birim,aciklama
 2026-12-03 14:08:03,delta_deney,kesme_sonrasi_parquet_satir,OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.,satır,0 dosya
 2026-12-03 14:08:43,delta_deney,kesme_sonrasi_delta_satir,2990963,satır,son sürüm 1
 2026-12-03 14:08:43,delta_deney,kesme_sonrasi_parquet_satir,OKUNAMADI: AnalysisException: [UNABLE_TO_INFER_SCHEMA] Unable to infer schema for Parquet. It must be specified manually.,satır,0 dosya
+2026-12-04 23:07:40,kafka_bolum_deneyi,en_sicak_ip_payi,23.33,%,"1999 IP · 2999117 ileti (ham, 14 gün) · hiçbir bölüm sayısında en dolu bölüm bunun altına inemez"
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_1_en_dolu_pay,100.0,%,anahtar=ip · CRC32 mod 1 · ideal %100.0 · en dolu ÷ ortalama 1.00
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_2_en_dolu_pay,63.73,%,anahtar=ip · CRC32 mod 2 · ideal %50.0 · en dolu ÷ ortalama 1.27
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_3_en_dolu_pay,39.29,%,anahtar=ip · CRC32 mod 3 · ideal %33.3 · en dolu ÷ ortalama 1.18
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_4_en_dolu_pay,51.5,%,anahtar=ip · CRC32 mod 4 · ideal %25.0 · en dolu ÷ ortalama 2.06
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_5_en_dolu_pay,44.99,%,anahtar=ip · CRC32 mod 5 · ideal %20.0 · en dolu ÷ ortalama 2.25
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_6_en_dolu_pay,30.49,%,anahtar=ip · CRC32 mod 6 · ideal %16.7 · en dolu ÷ ortalama 1.83
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_8_en_dolu_pay,28.25,%,anahtar=ip · CRC32 mod 8 · ideal %12.5 · en dolu ÷ ortalama 2.26
+2026-12-04 23:07:40,kafka_bolum_deneyi,bolum_12_en_dolu_pay,26.73,%,anahtar=ip · CRC32 mod 12 · ideal %8.3 · en dolu ÷ ortalama 3.21
+2026-12-04 23:09:23,kafka_bolum_hizi,uretici_tek_bolum_acks_all,224769.6,ileti/s,1 bölümlü test konusu · 1 000 000 ileti × 180 bayt · linger.ms=20 lz4 · kafka-producer-perf-test (tam yük) · 38.58 MB/s · p99 gecikme 1061 ms
+2026-12-04 23:09:23,kafka_bolum_hizi,uretici_tek_bolum_acks_1,368188.5,ileti/s,1 bölümlü test konusu · 1 000 000 ileti × 180 bayt · linger.ms=20 lz4 · kafka-producer-perf-test (tam yük) · 63.20 MB/s · p99 gecikme 475 ms
+2026-12-04 23:09:23,kafka_bolum_hizi,tuketici_tek_bolum,416059.9,ileti/s,kafka-consumer-perf-test · 2 000 000 ileti · 71.42 MB/s
+2026-12-04 23:17:57,akis_log,a1_5xx_okunan_ileti,10665,ileti,deney=ilk · watermark=2 minutes tetik=2 seconds
+2026-12-04 23:17:57,akis_log,a1_5xx_watermark_atilan,0,satır,deney=ilk · okunanın %0.00'i
+2026-12-04 23:17:58,akis_log,a1_5xx_tekrar_ayiklanan,15,satır,deney=ilk
+2026-12-04 23:17:58,akis_log,a1_5xx_ortalama_tetik_suresi,21117,ms,deney=ilk · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:17:58,akis_log,a1_5xx_yigin_suresi_p95,23692,ms,deney=ilk · 11 dolu yığın · en büyük 24189 ms
+2026-12-04 23:17:58,akis_log,a1_5xx_uyari_gecikmesi_p95,46184,ms,deney=ilk · üst sınır = yığın aralığı + yığın süresi · en büyük 249340 ms · kartın sınırı 5000 ms
+2026-12-04 23:17:58,akis_log,a1_5xx_islenen_satir_hizi,45,satır/s,deney=ilk · yığın başına ortalama · en büyük 56
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_okunan_ileti,11217,ileti,deney=ilk · watermark=2 minutes tetik=2 seconds
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=ilk · okunanın %0.00'i
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_tekrar_ayiklanan,17,satır,deney=ilk
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_ortalama_tetik_suresi,12987,ms,deney=ilk · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_yigin_suresi_p95,15300,ms,deney=ilk · 18 dolu yığın · en büyük 16583 ms
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,30383,ms,deney=ilk · üst sınır = yığın aralığı + yığın süresi · en büyük 250751 ms · kartın sınırı 5000 ms
+2026-12-04 23:17:58,akis_log,a2_yavas_yol_islenen_satir_hizi,49,satır/s,deney=ilk · yığın başına ortalama · en büyük 62
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_okunan_ileti,350,ileti,deney=cp_yerel · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=8
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=cp_yerel · okunanın %0.00'i
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_tekrar_ayiklanan,0,satır,deney=cp_yerel
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1844,ms,deney=cp_yerel · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_yigin_suresi_p95,3303,ms,deney=cp_yerel · 4 dolu yığın · en büyük 3303 ms
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,4667,ms,deney=cp_yerel · üst sınır = yığın aralığı + yığın süresi · en büyük 4667 ms · kartın sınırı 5000 ms
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_islenen_satir_hizi,58,satır/s,deney=cp_yerel · yığın başına ortalama · en büyük 110
+2026-12-04 23:26:03,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2303,ms,"deney=cp_yerel · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 46, 'getBatch': 2, 'commitOffsets': 39, 'latestOffset': 18, 'addBatch': 2303, 'walCommit': 36}"
+2026-12-04 23:26:03,akis_log,a1_5xx_okunan_ileti,50,ileti,deney=cp_yerel · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=8
+2026-12-04 23:26:03,akis_log,a1_5xx_watermark_atilan,0,satır,deney=cp_yerel · okunanın %0.00'i
+2026-12-04 23:26:03,akis_log,a1_5xx_tekrar_ayiklanan,0,satır,deney=cp_yerel
+2026-12-04 23:26:03,akis_log,a1_5xx_ortalama_tetik_suresi,6455,ms,deney=cp_yerel · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:26:03,akis_log,a1_5xx_yigin_suresi_p95,6455,ms,deney=cp_yerel · 1 dolu yığın · en büyük 6455 ms
+2026-12-04 23:26:03,akis_log,a1_5xx_islenen_satir_hizi,8,satır/s,deney=cp_yerel · yığın başına ortalama · en büyük 8
+2026-12-04 23:26:03,akis_log,a1_5xx_yigin_suresi_dagilimi,6016,ms,"deney=cp_yerel · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 312, 'getBatch': 13, 'commitOffsets': 58, 'latestOffset': 194, 'addBatch': 6016, 'walCommit': 37}"
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_okunan_ileti,300,ileti,deney=cp_yerel_b3 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=cp_yerel_b3 · okunanın %0.00'i
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_tekrar_ayiklanan,0,satır,deney=cp_yerel_b3
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2894,ms,deney=cp_yerel_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_yigin_suresi_p95,3858,ms,deney=cp_yerel_b3 · 2 dolu yığın · en büyük 3858 ms
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,5789,ms,deney=cp_yerel_b3 · üst sınır = yığın aralığı + yığın süresi · en büyük 5789 ms · kartın sınırı 5000 ms
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_islenen_satir_hizi,65,satır/s,deney=cp_yerel_b3 · yığın başına ortalama · en büyük 104
+2026-12-04 23:33:02,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2927,ms,"deney=cp_yerel_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 79, 'getBatch': 1, 'commitOffsets': 45, 'latestOffset': 26, 'addBatch': 2927, 'walCommit': 42}"
+2026-12-04 23:33:02,akis_log,a1_5xx_okunan_ileti,100,ileti,deney=cp_yerel_b3 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-04 23:33:02,akis_log,a1_5xx_watermark_atilan,0,satır,deney=cp_yerel_b3 · okunanın %0.00'i
+2026-12-04 23:33:02,akis_log,a1_5xx_tekrar_ayiklanan,0,satır,deney=cp_yerel_b3
+2026-12-04 23:33:02,akis_log,a1_5xx_ortalama_tetik_suresi,5104,ms,deney=cp_yerel_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:33:02,akis_log,a1_5xx_yigin_suresi_p95,5104,ms,deney=cp_yerel_b3 · 1 dolu yığın · en büyük 5104 ms
+2026-12-04 23:33:02,akis_log,a1_5xx_islenen_satir_hizi,20,satır/s,deney=cp_yerel_b3 · yığın başına ortalama · en büyük 20
+2026-12-04 23:33:02,akis_log,a1_5xx_yigin_suresi_dagilimi,4702,ms,"deney=cp_yerel_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 324, 'getBatch': 10, 'commitOffsets': 42, 'latestOffset': 160, 'addBatch': 4702, 'walCommit': 52}"
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_okunan_ileti,50,ileti,deney=cp_s3_b3 · watermark=2 minutes tetik=2 seconds checkpoint=s3 durum_bolum=3
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=cp_s3_b3 · okunanın %0.00'i
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_tekrar_ayiklanan,0,satır,deney=cp_s3_b3
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_ortalama_tetik_suresi,7650,ms,deney=cp_s3_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_yigin_suresi_p95,7650,ms,deney=cp_s3_b3 · 1 dolu yığın · en büyük 7650 ms
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_islenen_satir_hizi,7,satır/s,deney=cp_s3_b3 · yığın başına ortalama · en büyük 7
+2026-12-04 23:40:04,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,6984,ms,"deney=cp_s3_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 76, 'getBatch': 40, 'commitOffsets': 90, 'latestOffset': 117, 'addBatch': 6984, 'walCommit': 98}"
+2026-12-04 23:40:04,akis_log,a1_5xx_okunan_ileti,0,ileti,deney=cp_s3_b3 · watermark=2 minutes tetik=2 seconds checkpoint=s3 durum_bolum=3
+2026-12-04 23:40:04,akis_log,a1_5xx_watermark_atilan,0,satır,deney=cp_s3_b3 · okunanın %0.00'i
+2026-12-04 23:40:04,akis_log,a1_5xx_tekrar_ayiklanan,0,satır,deney=cp_s3_b3
+2026-12-04 23:40:04,akis_log,a1_5xx_ortalama_tetik_suresi,0,ms,deney=cp_s3_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:40:04,akis_log,a1_5xx_yigin_suresi_dagilimi,7160,ms,"deney=cp_s3_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 671, 'getBatch': 63, 'commitOffsets': 113, 'latestOffset': 457, 'addBatch': 7160, 'walCommit': 110}"
+2026-12-04 23:43:43,kafka_konu,bolum_ileti_sayilari,14679/18541/13854,ileti,"web-loglari 3 bölüm · kafka-get-offsets · toplam 47074 (üretici --hiz 50 deneyleri, tekrarlar dahil)"
+2026-12-04 23:43:43,kafka_konu,en_dolu_bolum_payi,39.39,%,en dolu ÷ ortalama 1.18 · hesap (kafka_bolum_deneyi) %39.29 / 1.18 idi
+2026-12-04 23:43:43,kafka_konu,diskte_ileti_basina_bayt,69.3,bayt/ileti,kafka-log-dirs toplam 3263122 bayt ÷ 47074 ileti (lz4 sıkıştırmalı yığınlar + başlıklar)
+2026-12-04 23:47:18,akis_log,a1_5xx_okunan_ileti,9012,ileti,deney=g_s3_b8 · watermark=2 minutes tetik=2 seconds checkpoint=s3 durum_bolum=8
+2026-12-04 23:47:18,akis_log,a1_5xx_watermark_atilan,0,satır,deney=g_s3_b8 · okunanın %0.00'i
+2026-12-04 23:47:18,akis_log,a1_5xx_tekrar_ayiklanan,12,satır,deney=g_s3_b8
+2026-12-04 23:47:18,akis_log,a1_5xx_ortalama_tetik_suresi,23068,ms,deney=g_s3_b8 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:47:18,akis_log,a1_5xx_yigin_suresi_p95,26150,ms,deney=g_s3_b8 · 9 dolu yığın · en büyük 26150 ms
+2026-12-04 23:47:18,akis_log,a1_5xx_uyari_gecikmesi_p95,49785,ms,deney=g_s3_b8 · üst sınır = yığın aralığı + yığın süresi · en büyük 49785 ms · kartın sınırı 5000 ms
+2026-12-04 23:47:18,akis_log,a1_5xx_islenen_satir_hizi,43,satır/s,deney=g_s3_b8 · yığın başına ortalama · en büyük 57
+2026-12-04 23:47:18,akis_log,a1_5xx_yigin_suresi_dagilimi,21686,ms,"deney=g_s3_b8 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 91, 'getBatch': 25, 'commitOffsets': 45, 'latestOffset': 53, 'addBatch': 21686, 'walCommit': 57}"
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_okunan_ileti,9012,ileti,deney=g_s3_b8 · watermark=2 minutes tetik=2 seconds checkpoint=s3 durum_bolum=8
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=g_s3_b8 · okunanın %0.00'i
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_tekrar_ayiklanan,12,satır,deney=g_s3_b8
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_ortalama_tetik_suresi,13200,ms,deney=g_s3_b8 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_yigin_suresi_p95,14226,ms,deney=g_s3_b8 · 14 dolu yığın · en büyük 15439 ms
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,27319,ms,deney=g_s3_b8 · üst sınır = yığın aralığı + yığın süresi · en büyük 27619 ms · kartın sınırı 5000 ms
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_islenen_satir_hizi,49,satır/s,deney=g_s3_b8 · yığın başına ortalama · en büyük 64
+2026-12-04 23:47:18,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,12780,ms,"deney=g_s3_b8 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 28, 'getBatch': 6, 'commitOffsets': 49, 'latestOffset': 15, 'addBatch': 12780, 'walCommit': 54}"
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_okunan_ileti,9010,ileti,deney=g_yerel_b8 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=8
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=g_yerel_b8 · okunanın %0.00'i
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_tekrar_ayiklanan,10,satır,deney=g_yerel_b8
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1602,ms,deney=g_yerel_b8 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_yigin_suresi_p95,2663,ms,deney=g_yerel_b8 · 88 dolu yığın · en büyük 5015 ms
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,5251,ms,deney=g_yerel_b8 · üst sınır = yığın aralığı + yığın süresi · en büyük 7681 ms · kartın sınırı 5000 ms
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_islenen_satir_hizi,70,satır/s,deney=g_yerel_b8 · yığın başına ortalama · en büyük 183
+2026-12-04 23:51:11,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,1528,ms,"deney=g_yerel_b8 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 22, 'getBatch': 2, 'commitOffsets': 34, 'latestOffset': 5, 'addBatch': 1528, 'walCommit': 36}"
+2026-12-04 23:51:12,akis_log,a1_5xx_okunan_ileti,9010,ileti,deney=g_yerel_b8 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=8
+2026-12-04 23:51:12,akis_log,a1_5xx_watermark_atilan,0,satır,deney=g_yerel_b8 · okunanın %0.00'i
+2026-12-04 23:51:12,akis_log,a1_5xx_tekrar_ayiklanan,10,satır,deney=g_yerel_b8
+2026-12-04 23:51:12,akis_log,a1_5xx_ortalama_tetik_suresi,6456,ms,deney=g_yerel_b8 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:51:12,akis_log,a1_5xx_yigin_suresi_p95,7355,ms,deney=g_yerel_b8 · 29 dolu yığın · en büyük 7946 ms
+2026-12-04 23:51:12,akis_log,a1_5xx_uyari_gecikmesi_p95,14459,ms,deney=g_yerel_b8 · üst sınır = yığın aralığı + yığın süresi · en büyük 14840 ms · kartın sınırı 5000 ms
+2026-12-04 23:51:12,akis_log,a1_5xx_islenen_satir_hizi,49,satır/s,deney=g_yerel_b8 · yığın başına ortalama · en büyük 68
+2026-12-04 23:51:12,akis_log,a1_5xx_yigin_suresi_dagilimi,6174,ms,"deney=g_yerel_b8 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 46, 'getBatch': 4, 'commitOffsets': 38, 'latestOffset': 20, 'addBatch': 6174, 'walCommit': 38}"
+2026-12-04 23:55:04,akis_log,a1_5xx_okunan_ileti,9012,ileti,deney=g_yerel_b3 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-04 23:55:04,akis_log,a1_5xx_watermark_atilan,0,satır,deney=g_yerel_b3 · okunanın %0.00'i
+2026-12-04 23:55:05,akis_log,a1_5xx_tekrar_ayiklanan,12,satır,deney=g_yerel_b3
+2026-12-04 23:55:05,akis_log,a1_5xx_ortalama_tetik_suresi,4372,ms,deney=g_yerel_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:55:05,akis_log,a1_5xx_yigin_suresi_p95,5269,ms,deney=g_yerel_b3 · 42 dolu yığın · en büyük 7343 ms
+2026-12-04 23:55:05,akis_log,a1_5xx_uyari_gecikmesi_p95,10119,ms,deney=g_yerel_b3 · üst sınır = yığın aralığı + yığın süresi · en büyük 12208 ms · kartın sınırı 5000 ms
+2026-12-04 23:55:05,akis_log,a1_5xx_islenen_satir_hizi,50,satır/s,deney=g_yerel_b3 · yığın başına ortalama · en büyük 82
+2026-12-04 23:55:05,akis_log,a1_5xx_yigin_suresi_dagilimi,4217,ms,"deney=g_yerel_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 40, 'getBatch': 4, 'commitOffsets': 32, 'latestOffset': 13, 'addBatch': 4217, 'walCommit': 33}"
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_okunan_ileti,9012,ileti,deney=g_yerel_b3 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=g_yerel_b3 · okunanın %0.00'i
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_tekrar_ayiklanan,12,satır,deney=g_yerel_b3
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1717,ms,deney=g_yerel_b3 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_yigin_suresi_p95,2842,ms,deney=g_yerel_b3 · 88 dolu yığın · en büyük 3812 ms
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,4842,ms,deney=g_yerel_b3 · üst sınır = yığın aralığı + yığın süresi · en büyük 6589 ms · kartın sınırı 5000 ms
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_islenen_satir_hizi,63,satır/s,deney=g_yerel_b3 · yığın başına ortalama · en büyük 131
+2026-12-04 23:55:05,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,1632,ms,"deney=g_yerel_b3 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 19, 'getBatch': 1, 'commitOffsets': 35, 'latestOffset': 6, 'addBatch': 1632, 'walCommit': 37}"
+2026-12-05 00:01:48,akis_log,a1_alarm_okunan_ileti,13021,ileti,deney=ilk2 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:01:48,akis_log,a1_alarm_watermark_atilan,0,satır,deney=ilk2 · okunanın %0.00'i
+2026-12-05 00:01:48,akis_log,a1_alarm_tekrar_ayiklanan,21,satır,deney=ilk2
+2026-12-05 00:01:48,akis_log,a1_alarm_ortalama_tetik_suresi,906,ms,deney=ilk2 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:01:48,akis_log,a1_alarm_yigin_suresi_p95,1160,ms,deney=ilk2 · 131 dolu yığın · en büyük 1995 ms
+2026-12-05 00:01:48,akis_log,a1_alarm_uyari_gecikmesi_p95,3129,ms,deney=ilk2 · üst sınır = yığın aralığı + yığın süresi · en büyük 3995 ms · kartın sınırı 5000 ms
+2026-12-05 00:01:48,akis_log,a1_alarm_islenen_satir_hizi,114,satır/s,deney=ilk2 · yığın başına ortalama · en büyük 314
+2026-12-05 00:01:48,akis_log,a1_alarm_yigin_suresi_dagilimi,814,ms,"deney=ilk2 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 27, 'getBatch': 3, 'commitOffsets': 35, 'latestOffset': 8, 'addBatch': 814, 'walCommit': 39}"
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_okunan_ileti,13021,ileti,deney=ilk2 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=ilk2 · okunanın %0.00'i
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_tekrar_ayiklanan,21,satır,deney=ilk2
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1557,ms,deney=ilk2 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_yigin_suresi_p95,3275,ms,deney=ilk2 · 127 dolu yığın · en büyük 5202 ms
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,5293,ms,deney=ilk2 · üst sınır = yığın aralığı + yığın süresi · en büyük 7392 ms · kartın sınırı 5000 ms
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_islenen_satir_hizi,72,satır/s,deney=ilk2 · yığın başına ortalama · en büyük 190
+2026-12-05 00:01:48,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,1483,ms,"deney=ilk2 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 15, 'getBatch': 1, 'commitOffsets': 33, 'latestOffset': 5, 'addBatch': 1483, 'walCommit': 33}"
+2026-12-05 00:01:48,akis_log,a1_5xx_okunan_ileti,13021,ileti,deney=ilk2 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:01:48,akis_log,a1_5xx_watermark_atilan,0,satır,deney=ilk2 · okunanın %0.00'i
+2026-12-05 00:01:48,akis_log,a1_5xx_tekrar_ayiklanan,21,satır,deney=ilk2
+2026-12-05 00:01:48,akis_log,a1_5xx_ortalama_tetik_suresi,4577,ms,deney=ilk2 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:01:48,akis_log,a1_5xx_yigin_suresi_p95,5764,ms,deney=ilk2 · 27 dolu yığın · en büyük 7944 ms
+2026-12-05 00:01:48,akis_log,a1_5xx_uyari_gecikmesi_p95,15478,ms,deney=ilk2 · üst sınır = yığın aralığı + yığın süresi · en büyük 15763 ms · kartın sınırı 5000 ms
+2026-12-05 00:01:48,akis_log,a1_5xx_islenen_satir_hizi,110,satır/s,deney=ilk2 · yığın başına ortalama · en büyük 163
+2026-12-05 00:01:48,akis_log,a1_5xx_yigin_suresi_dagilimi,4383,ms,"deney=ilk2 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 40, 'getBatch': 22, 'commitOffsets': 35, 'latestOffset': 18, 'addBatch': 4383, 'walCommit': 33}"
+2026-12-05 00:15:07,akis_log,a1_alarm_okunan_ileti,33054,ileti,deney=dogrulama · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 alarm-dogrulama:normal-hiz=10
+2026-12-05 00:15:07,akis_log,a1_alarm_watermark_atilan,0,satır,deney=dogrulama · okunanın %0.00'i
+2026-12-05 00:15:07,akis_log,a1_alarm_tekrar_ayiklanan,54,satır,deney=dogrulama
+2026-12-05 00:15:07,akis_log,a1_alarm_ortalama_tetik_suresi,775,ms,deney=dogrulama · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:15:07,akis_log,a1_alarm_yigin_suresi_p95,1069,ms,deney=dogrulama · 332 dolu yığın · en büyük 3711 ms
+2026-12-05 00:15:07,akis_log,a1_alarm_uyari_gecikmesi_p95,3069,ms,deney=dogrulama · üst sınır = yığın aralığı + yığın süresi · en büyük 5712 ms · kartın sınırı 5000 ms
+2026-12-05 00:15:07,akis_log,a1_alarm_islenen_satir_hizi,135,satır/s,deney=dogrulama · yığın başına ortalama · en büyük 261
+2026-12-05 00:15:07,akis_log,a1_alarm_yigin_suresi_dagilimi,688,ms,"deney=dogrulama · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 26, 'getBatch': 3, 'commitOffsets': 35, 'latestOffset': 5, 'addBatch': 688, 'walCommit': 33}"
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_okunan_ileti,33054,ileti,deney=dogrulama · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 alarm-dogrulama:normal-hiz=10
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=dogrulama · okunanın %0.00'i
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_tekrar_ayiklanan,54,satır,deney=dogrulama
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1371,ms,deney=dogrulama · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_yigin_suresi_p95,2244,ms,deney=dogrulama · 327 dolu yığın · en büyük 6821 ms
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,4447,ms,deney=dogrulama · üst sınır = yığın aralığı + yığın süresi · en büyük 9586 ms · kartın sınırı 5000 ms
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_islenen_satir_hizi,81,satır/s,deney=dogrulama · yığın başına ortalama · en büyük 161
+2026-12-05 00:15:07,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,1300,ms,"deney=dogrulama · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 13, 'getBatch': 1, 'commitOffsets': 33, 'latestOffset': 4, 'addBatch': 1300, 'walCommit': 31}"
+2026-12-05 00:15:07,akis_log,a1_5xx_okunan_ileti,33054,ileti,deney=dogrulama · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 alarm-dogrulama:normal-hiz=10
+2026-12-05 00:15:07,akis_log,a1_5xx_watermark_atilan,0,satır,deney=dogrulama · okunanın %0.00'i
+2026-12-05 00:15:07,akis_log,a1_5xx_tekrar_ayiklanan,54,satır,deney=dogrulama
+2026-12-05 00:15:07,akis_log,a1_5xx_ortalama_tetik_suresi,3651,ms,deney=dogrulama · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:15:07,akis_log,a1_5xx_yigin_suresi_p95,5383,ms,deney=dogrulama · 67 dolu yığın · en büyük 8642 ms
+2026-12-05 00:15:07,akis_log,a1_5xx_uyari_gecikmesi_p95,14937,ms,deney=dogrulama · üst sınır = yığın aralığı + yığın süresi · en büyük 16253 ms · kartın sınırı 5000 ms
+2026-12-05 00:15:07,akis_log,a1_5xx_islenen_satir_hizi,144,satır/s,deney=dogrulama · yığın başına ortalama · en büyük 180
+2026-12-05 00:15:07,akis_log,a1_5xx_yigin_suresi_dagilimi,3574,ms,"deney=dogrulama · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 30, 'getBatch': 13, 'commitOffsets': 38, 'latestOffset': 12, 'addBatch': 3574, 'walCommit': 31}"
+2026-12-05 00:15:07,akis_log,a1_alarm_bildirimi,9,alarm,deney=dogrulama · 5xx eşiği 1 · tepe bayrağı 8 · eşik %20 · tepe > 10×4 olay/s alarm-dogrulama:normal-hiz=10
+2026-12-05 00:23:26,akis_log,a1_alarm_okunan_ileti,20038,ileti,deney=ilk_son · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:23:26,akis_log,a1_alarm_watermark_atilan,0,satır,deney=ilk_son · okunanın %0.00'i
+2026-12-05 00:23:26,akis_log,a1_alarm_tekrar_ayiklanan,38,satır,deney=ilk_son
+2026-12-05 00:23:26,akis_log,a1_alarm_ortalama_tetik_suresi,825,ms,deney=ilk_son · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:23:26,akis_log,a1_alarm_yigin_suresi_p95,1021,ms,deney=ilk_son · 202 dolu yığın · en büyük 1934 ms
+2026-12-05 00:23:26,akis_log,a1_alarm_uyari_gecikmesi_p95,3018,ms,deney=ilk_son · üst sınır = yığın aralığı + yığın süresi · en büyük 3340 ms · kartın sınırı 5000 ms
+2026-12-05 00:23:26,akis_log,a1_alarm_islenen_satir_hizi,122,satır/s,deney=ilk_son · yığın başına ortalama · en büyük 179
+2026-12-05 00:23:26,akis_log,a1_alarm_yigin_suresi_dagilimi,744,ms,"deney=ilk_son · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 26, 'getBatch': 2, 'commitOffsets': 31, 'latestOffset': 5, 'addBatch': 744, 'walCommit': 32}"
+2026-12-05 00:23:26,akis_log,a2_yavas_yol_okunan_ileti,20038,ileti,deney=ilk_son · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:23:26,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=ilk_son · okunanın %0.00'i
+2026-12-05 00:23:26,akis_log,a2_yavas_yol_tekrar_ayiklanan,38,satır,deney=ilk_son
+2026-12-05 00:23:26,akis_log,a2_yavas_yol_ortalama_tetik_suresi,1403,ms,deney=ilk_son · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:23:27,akis_log,a2_yavas_yol_yigin_suresi_p95,2070,ms,deney=ilk_son · 200 dolu yığın · en büyük 4327 ms
+2026-12-05 00:23:27,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,4237,ms,deney=ilk_son · üst sınır = yığın aralığı + yığın süresi · en büyük 6532 ms · kartın sınırı 5000 ms
+2026-12-05 00:23:27,akis_log,a2_yavas_yol_islenen_satir_hizi,77,satır/s,deney=ilk_son · yığın başına ortalama · en büyük 203
+2026-12-05 00:23:27,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,1337,ms,"deney=ilk_son · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 13, 'getBatch': 1, 'commitOffsets': 32, 'latestOffset': 4, 'addBatch': 1337, 'walCommit': 29}"
+2026-12-05 00:23:27,akis_log,a1_5xx_okunan_ileti,20038,ileti,deney=ilk_son · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-05 00:23:27,akis_log,a1_5xx_watermark_atilan,0,satır,deney=ilk_son · okunanın %0.00'i
+2026-12-05 00:23:27,akis_log,a1_5xx_tekrar_ayiklanan,38,satır,deney=ilk_son
+2026-12-05 00:23:27,akis_log,a1_5xx_ortalama_tetik_suresi,3876,ms,deney=ilk_son · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-05 00:23:27,akis_log,a1_5xx_yigin_suresi_p95,5414,ms,deney=ilk_son · 41 dolu yığın · en büyük 7223 ms
+2026-12-05 00:23:27,akis_log,a1_5xx_uyari_gecikmesi_p95,15159,ms,deney=ilk_son · üst sınır = yığın aralığı + yığın süresi · en büyük 15448 ms · kartın sınırı 5000 ms
+2026-12-05 00:23:27,akis_log,a1_5xx_islenen_satir_hizi,134,satır/s,deney=ilk_son · yığın başına ortalama · en büyük 262
+2026-12-05 00:23:27,akis_log,a1_5xx_yigin_suresi_dagilimi,3775,ms,"deney=ilk_son · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 33, 'getBatch': 8, 'commitOffsets': 32, 'latestOffset': 12, 'addBatch': 3775, 'walCommit': 30}"
+2026-12-05 00:23:27,akis_log,a1_alarm_bildirimi,0,alarm,deney=ilk_son · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s
+2026-12-05 00:23:53,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=ilk_son
+2026-12-05 00:23:53,akis_kontrol,a1_sayilan_olay,19995,olay,deney=ilk_son
+2026-12-05 00:23:53,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=ilk_son
+2026-12-05 00:23:53,akis_kontrol,a2_commit_sayisi,202,sürüm,deney=ilk_son
+2026-12-05 00:23:53,akis_kontrol,gonderilen_eksi_sayilan,5,olay,"deney=ilk_son · gönderilen 20,000 · %0.03 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 00:51:33,akis_log,a2_anlik_okunan_ileti,48092,ileti,deney=tepe200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 tepe:hiz=200
+2026-12-07 00:51:33,akis_log,a2_anlik_watermark_atilan,0,satır,deney=tepe200 · okunanın %0.00'i
+2026-12-07 00:51:33,akis_log,a2_anlik_tekrar_ayiklanan,92,satır,deney=tepe200
+2026-12-07 00:51:33,akis_log,a2_anlik_ortalama_tetik_suresi,738,ms,deney=tepe200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:51:33,akis_log,a2_anlik_yigin_suresi_p95,1063,ms,deney=tepe200 · 121 dolu yığın · en büyük 1817 ms
+2026-12-07 00:51:33,akis_log,a2_anlik_uyari_gecikmesi_p95,3062,ms,deney=tepe200 · üst sınır = yığın aralığı + yığın süresi · en büyük 3463 ms · kartın sınırı 5000 ms
+2026-12-07 00:51:33,akis_log,a2_anlik_islenen_satir_hizi,617,satır/s,deney=tepe200 · yığın başına ortalama · en büyük 1643
+2026-12-07 00:51:33,akis_log,a2_anlik_yigin_suresi_dagilimi,650,ms,"deney=tepe200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 22, 'getBatch': 2, 'commitOffsets': 35, 'latestOffset': 7, 'addBatch': 650, 'walCommit': 36}"
+2026-12-07 00:51:33,akis_log,a1_alarm_okunan_ileti,48092,ileti,deney=tepe200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 tepe:hiz=200
+2026-12-07 00:51:33,akis_log,a1_alarm_watermark_atilan,0,satır,deney=tepe200 · okunanın %0.00'i
+2026-12-07 00:51:33,akis_log,a1_alarm_tekrar_ayiklanan,92,satır,deney=tepe200
+2026-12-07 00:51:33,akis_log,a1_alarm_ortalama_tetik_suresi,772,ms,deney=tepe200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:51:33,akis_log,a1_alarm_yigin_suresi_p95,1115,ms,deney=tepe200 · 121 dolu yığın · en büyük 1660 ms
+2026-12-07 00:51:33,akis_log,a1_alarm_uyari_gecikmesi_p95,3074,ms,deney=tepe200 · üst sınır = yığın aralığı + yığın süresi · en büyük 3462 ms · kartın sınırı 5000 ms
+2026-12-07 00:51:33,akis_log,a1_alarm_islenen_satir_hizi,581,satır/s,deney=tepe200 · yığın başına ortalama · en büyük 1481
+2026-12-07 00:51:33,akis_log,a1_alarm_yigin_suresi_dagilimi,676,ms,"deney=tepe200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 31, 'getBatch': 2, 'commitOffsets': 34, 'latestOffset': 8, 'addBatch': 676, 'walCommit': 35}"
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_okunan_ileti,48092,ileti,deney=tepe200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 tepe:hiz=200
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=tepe200 · okunanın %0.00'i
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_tekrar_ayiklanan,92,satır,deney=tepe200
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2340,ms,deney=tepe200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_yigin_suresi_p95,4000,ms,deney=tepe200 · 25 dolu yığın · en büyük 5180 ms
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,13999,ms,deney=tepe200 · üst sınır = yığın aralığı + yığın süresi · en büyük 15181 ms · kartın sınırı 5000 ms
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_islenen_satir_hizi,892,satır/s,deney=tepe200 · yığın başına ortalama · en büyük 1245
+2026-12-07 00:51:33,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2217,ms,"deney=tepe200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 18, 'getBatch': 1, 'commitOffsets': 37, 'latestOffset': 7, 'addBatch': 2217, 'walCommit': 36}"
+2026-12-07 00:51:33,akis_log,a1_5xx_okunan_ileti,48092,ileti,deney=tepe200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 tepe:hiz=200
+2026-12-07 00:51:33,akis_log,a1_5xx_watermark_atilan,0,satır,deney=tepe200 · okunanın %0.00'i
+2026-12-07 00:51:33,akis_log,a1_5xx_tekrar_ayiklanan,92,satır,deney=tepe200
+2026-12-07 00:51:33,akis_log,a1_5xx_ortalama_tetik_suresi,4313,ms,deney=tepe200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:51:33,akis_log,a1_5xx_yigin_suresi_p95,5482,ms,deney=tepe200 · 26 dolu yığın · en büyük 7948 ms
+2026-12-07 00:51:33,akis_log,a1_5xx_uyari_gecikmesi_p95,14854,ms,deney=tepe200 · üst sınır = yığın aralığı + yığın süresi · en büyük 15482 ms · kartın sınırı 5000 ms
+2026-12-07 00:51:33,akis_log,a1_5xx_islenen_satir_hizi,451,satır/s,deney=tepe200 · yığın başına ortalama · en büyük 614
+2026-12-07 00:51:33,akis_log,a1_5xx_yigin_suresi_dagilimi,4102,ms,"deney=tepe200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 42, 'getBatch': 6, 'commitOffsets': 34, 'latestOffset': 20, 'addBatch': 4102, 'walCommit': 36}"
+2026-12-07 00:51:33,akis_log,a1_alarm_bildirimi,0,alarm,deney=tepe200 · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s tepe:hiz=200
+2026-12-07 00:51:55,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=tepe200
+2026-12-07 00:51:55,akis_kontrol,a1_sayilan_olay,47978,olay,deney=tepe200
+2026-12-07 00:51:55,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=tepe200
+2026-12-07 00:51:55,akis_kontrol,a2_commit_sayisi,27,sürüm,deney=tepe200
+2026-12-07 00:51:55,akis_kontrol,a2_kesin_cevap_gecikmesi,140.0,s,deney=tepe200 · 4 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 140.0 · en küçük 140.0 · en büyük 140.0 (watermark + kayıt tetiği)
+2026-12-07 00:51:55,akis_kontrol,gonderilen_eksi_sayilan,22,olay,"deney=tepe200 · gönderilen 48,000 · %0.05 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 00:57:20,akis_log,a1_alarm_okunan_ileti,288521,ileti,deney=kart1200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 kart-tepesi:hiz=1200
+2026-12-07 00:57:20,akis_log,a1_alarm_watermark_atilan,0,satır,deney=kart1200 · okunanın %0.00'i
+2026-12-07 00:57:20,akis_log,a1_alarm_tekrar_ayiklanan,521,satır,deney=kart1200
+2026-12-07 00:57:20,akis_log,a1_alarm_ortalama_tetik_suresi,763,ms,deney=kart1200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:57:20,akis_log,a1_alarm_yigin_suresi_p95,1229,ms,deney=kart1200 · 123 dolu yığın · en büyük 1372 ms
+2026-12-07 00:57:20,akis_log,a1_alarm_uyari_gecikmesi_p95,3221,ms,deney=kart1200 · üst sınır = yığın aralığı + yığın süresi · en büyük 3326 ms · kartın sınırı 5000 ms
+2026-12-07 00:57:20,akis_log,a1_alarm_islenen_satir_hizi,3497,satır/s,deney=kart1200 · yığın başına ortalama · en büyük 7669
+2026-12-07 00:57:20,akis_log,a1_alarm_yigin_suresi_dagilimi,659,ms,"deney=kart1200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 34, 'getBatch': 3, 'commitOffsets': 40, 'latestOffset': 7, 'addBatch': 659, 'walCommit': 37}"
+2026-12-07 00:57:20,akis_log,a2_anlik_okunan_ileti,288521,ileti,deney=kart1200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 kart-tepesi:hiz=1200
+2026-12-07 00:57:20,akis_log,a2_anlik_watermark_atilan,0,satır,deney=kart1200 · okunanın %0.00'i
+2026-12-07 00:57:20,akis_log,a2_anlik_tekrar_ayiklanan,521,satır,deney=kart1200
+2026-12-07 00:57:20,akis_log,a2_anlik_ortalama_tetik_suresi,745,ms,deney=kart1200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:57:20,akis_log,a2_anlik_yigin_suresi_p95,1229,ms,deney=kart1200 · 123 dolu yığın · en büyük 1553 ms
+2026-12-07 00:57:20,akis_log,a2_anlik_uyari_gecikmesi_p95,3214,ms,deney=kart1200 · üst sınır = yığın aralığı + yığın süresi · en büyük 3332 ms · kartın sınırı 5000 ms
+2026-12-07 00:57:20,akis_log,a2_anlik_islenen_satir_hizi,3611,satır/s,deney=kart1200 · yığın başına ortalama · en büyük 8449
+2026-12-07 00:57:20,akis_log,a2_anlik_yigin_suresi_dagilimi,650,ms,"deney=kart1200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 23, 'getBatch': 3, 'commitOffsets': 41, 'latestOffset': 6, 'addBatch': 650, 'walCommit': 38}"
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_okunan_ileti,288521,ileti,deney=kart1200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 kart-tepesi:hiz=1200
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=kart1200 · okunanın %0.00'i
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_tekrar_ayiklanan,521,satır,deney=kart1200
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2610,ms,deney=kart1200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_yigin_suresi_p95,4149,ms,deney=kart1200 · 26 dolu yığın · en büyük 4321 ms
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,14149,ms,deney=kart1200 · üst sınır = yığın aralığı + yığın süresi · en büyük 14321 ms · kartın sınırı 5000 ms
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_islenen_satir_hizi,4631,satır/s,deney=kart1200 · yığın başına ortalama · en büyük 7276
+2026-12-07 00:57:20,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2486,ms,"deney=kart1200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 19, 'getBatch': 2, 'commitOffsets': 46, 'latestOffset': 7, 'addBatch': 2486, 'walCommit': 36}"
+2026-12-07 00:57:20,akis_log,a1_5xx_okunan_ileti,288521,ileti,deney=kart1200 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 kart-tepesi:hiz=1200
+2026-12-07 00:57:20,akis_log,a1_5xx_watermark_atilan,0,satır,deney=kart1200 · okunanın %0.00'i
+2026-12-07 00:57:20,akis_log,a1_5xx_tekrar_ayiklanan,521,satır,deney=kart1200
+2026-12-07 00:57:20,akis_log,a1_5xx_ortalama_tetik_suresi,4894,ms,deney=kart1200 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 00:57:20,akis_log,a1_5xx_yigin_suresi_p95,5853,ms,deney=kart1200 · 26 dolu yığın · en büyük 6759 ms
+2026-12-07 00:57:21,akis_log,a1_5xx_uyari_gecikmesi_p95,15801,ms,deney=kart1200 · üst sınır = yığın aralığı + yığın süresi · en büyük 16759 ms · kartın sınırı 5000 ms
+2026-12-07 00:57:21,akis_log,a1_5xx_islenen_satir_hizi,2300,satır/s,deney=kart1200 · yığın başına ortalama · en büyük 2813
+2026-12-07 00:57:21,akis_log,a1_5xx_yigin_suresi_dagilimi,4688,ms,"deney=kart1200 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 44, 'getBatch': 7, 'commitOffsets': 37, 'latestOffset': 18, 'addBatch': 4688, 'walCommit': 36}"
+2026-12-07 00:57:21,akis_log,a1_alarm_bildirimi,0,alarm,deney=kart1200 · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 300×4 olay/s kart-tepesi:hiz=1200
+2026-12-07 00:57:42,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=kart1200
+2026-12-07 00:57:42,akis_kontrol,a1_sayilan_olay,287859,olay,deney=kart1200
+2026-12-07 00:57:42,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=kart1200
+2026-12-07 00:57:42,akis_kontrol,a2_commit_sayisi,28,sürüm,deney=kart1200
+2026-12-07 00:57:42,akis_kontrol,a2_kesin_cevap_gecikmesi,140.0,s,deney=kart1200 · 4 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 140.0 · en küçük 140.0 · en büyük 140.0 (watermark + kayıt tetiği)
+2026-12-07 00:57:42,akis_kontrol,gonderilen_eksi_sayilan,141,olay,"deney=kart1200 · gönderilen 288,000 · %0.05 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:03:56,akis_log,a2_anlik_okunan_ileti,15022,ileti,deney=kart · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=kart(0.01)
+2026-12-07 01:03:56,akis_log,a2_anlik_watermark_atilan,0,satır,deney=kart · okunanın %0.00'i
+2026-12-07 01:03:56,akis_log,a2_anlik_tekrar_ayiklanan,22,satır,deney=kart
+2026-12-07 01:03:56,akis_log,a2_anlik_ortalama_tetik_suresi,561,ms,deney=kart · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:03:56,akis_log,a2_anlik_yigin_suresi_p95,958,ms,deney=kart · 152 dolu yığın · en büyük 1597 ms
+2026-12-07 01:03:56,akis_log,a2_anlik_uyari_gecikmesi_p95,2953,ms,deney=kart · üst sınır = yığın aralığı + yığın süresi · en büyük 3424 ms · kartın sınırı 5000 ms
+2026-12-07 01:03:56,akis_log,a2_anlik_islenen_satir_hizi,196,satır/s,deney=kart · yığın başına ortalama · en büyük 337
+2026-12-07 01:03:56,akis_log,a2_anlik_yigin_suresi_dagilimi,484,ms,"deney=kart · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 20, 'getBatch': 3, 'commitOffsets': 35, 'latestOffset': 5, 'addBatch': 484, 'walCommit': 32}"
+2026-12-07 01:03:56,akis_log,a1_alarm_okunan_ileti,15022,ileti,deney=kart · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=kart(0.01)
+2026-12-07 01:03:56,akis_log,a1_alarm_watermark_atilan,0,satır,deney=kart · okunanın %0.00'i
+2026-12-07 01:03:56,akis_log,a1_alarm_tekrar_ayiklanan,22,satır,deney=kart
+2026-12-07 01:03:56,akis_log,a1_alarm_ortalama_tetik_suresi,620,ms,deney=kart · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:03:56,akis_log,a1_alarm_yigin_suresi_p95,1033,ms,deney=kart · 152 dolu yığın · en büyük 1427 ms
+2026-12-07 01:03:56,akis_log,a1_alarm_uyari_gecikmesi_p95,3013,ms,deney=kart · üst sınır = yığın aralığı + yığın süresi · en büyük 3427 ms · kartın sınırı 5000 ms
+2026-12-07 01:03:56,akis_log,a1_alarm_islenen_satir_hizi,179,satır/s,deney=kart · yığın başına ortalama · en büyük 332
+2026-12-07 01:03:56,akis_log,a1_alarm_yigin_suresi_dagilimi,534,ms,"deney=kart · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 29, 'getBatch': 4, 'commitOffsets': 34, 'latestOffset': 6, 'addBatch': 534, 'walCommit': 32}"
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_okunan_ileti,15022,ileti,deney=kart · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=kart(0.01)
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=kart · okunanın %0.00'i
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_tekrar_ayiklanan,22,satır,deney=kart
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2221,ms,deney=kart · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_yigin_suresi_p95,3774,ms,deney=kart · 31 dolu yığın · en büyük 4532 ms
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,13731,ms,deney=kart · üst sınır = yığın aralığı + yığın süresi · en büyük 13818 ms · kartın sınırı 5000 ms
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_islenen_satir_hizi,239,satır/s,deney=kart · yığın başına ortalama · en büyük 316
+2026-12-07 01:03:56,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2140,ms,"deney=kart · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 17, 'getBatch': 2, 'commitOffsets': 36, 'latestOffset': 7, 'addBatch': 2140, 'walCommit': 32}"
+2026-12-07 01:03:56,akis_log,a1_5xx_okunan_ileti,15022,ileti,deney=kart · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=kart(0.01)
+2026-12-07 01:03:56,akis_log,a1_5xx_watermark_atilan,0,satır,deney=kart · okunanın %0.00'i
+2026-12-07 01:03:56,akis_log,a1_5xx_tekrar_ayiklanan,22,satır,deney=kart
+2026-12-07 01:03:56,akis_log,a1_5xx_ortalama_tetik_suresi,4266,ms,deney=kart · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:03:56,akis_log,a1_5xx_yigin_suresi_p95,5136,ms,deney=kart · 31 dolu yığın · en büyük 7025 ms
+2026-12-07 01:03:56,akis_log,a1_5xx_uyari_gecikmesi_p95,14793,ms,deney=kart · üst sınır = yığın aralığı + yığın süresi · en büyük 15497 ms · kartın sınırı 5000 ms
+2026-12-07 01:03:56,akis_log,a1_5xx_islenen_satir_hizi,116,satır/s,deney=kart · yığın başına ortalama · en büyük 147
+2026-12-07 01:03:56,akis_log,a1_5xx_yigin_suresi_dagilimi,4125,ms,"deney=kart · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 38, 'getBatch': 10, 'commitOffsets': 31, 'latestOffset': 18, 'addBatch': 4125, 'walCommit': 32}"
+2026-12-07 01:03:56,akis_log,a1_alarm_bildirimi,0,alarm,deney=kart · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s gec-orani=kart(0.01)
+2026-12-07 01:04:27,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=kart
+2026-12-07 01:04:27,akis_kontrol,a1_sayilan_olay,14991,olay,deney=kart
+2026-12-07 01:04:27,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=kart
+2026-12-07 01:04:27,akis_kontrol,a2_commit_sayisi,33,sürüm,deney=kart
+2026-12-07 01:04:27,akis_kontrol,a2_kesin_cevap_gecikmesi,140.0,s,deney=kart · 4 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 140.0 · en küçük 140.0 · en büyük 140.0 (watermark + kayıt tetiği)
+2026-12-07 01:04:27,akis_kontrol,gonderilen_eksi_sayilan,9,olay,"deney=kart · gönderilen 15,000 · %0.06 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:10:40,akis_log,a2_anlik_okunan_ileti,15027,ileti,deney=gec30 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=0.3
+2026-12-07 01:10:40,akis_log,a2_anlik_watermark_atilan,0,satır,deney=gec30 · okunanın %0.00'i
+2026-12-07 01:10:40,akis_log,a2_anlik_tekrar_ayiklanan,27,satır,deney=gec30
+2026-12-07 01:10:40,akis_log,a2_anlik_ortalama_tetik_suresi,1161,ms,deney=gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:10:40,akis_log,a2_anlik_yigin_suresi_p95,2325,ms,deney=gec30 · 151 dolu yığın · en büyük 3925 ms
+2026-12-07 01:10:40,akis_log,a2_anlik_uyari_gecikmesi_p95,4492,ms,deney=gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 5935 ms · kartın sınırı 5000 ms
+2026-12-07 01:10:40,akis_log,a2_anlik_islenen_satir_hizi,101,satır/s,deney=gec30 · yığın başına ortalama · en büyük 156
+2026-12-07 01:10:40,akis_log,a2_anlik_yigin_suresi_dagilimi,958,ms,"deney=gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 41, 'getBatch': 2, 'commitOffsets': 75, 'latestOffset': 13, 'addBatch': 958, 'walCommit': 77}"
+2026-12-07 01:10:40,akis_log,a1_alarm_okunan_ileti,15027,ileti,deney=gec30 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=0.3
+2026-12-07 01:10:40,akis_log,a1_alarm_watermark_atilan,0,satır,deney=gec30 · okunanın %0.00'i
+2026-12-07 01:10:40,akis_log,a1_alarm_tekrar_ayiklanan,27,satır,deney=gec30
+2026-12-07 01:10:40,akis_log,a1_alarm_ortalama_tetik_suresi,1200,ms,deney=gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:10:40,akis_log,a1_alarm_yigin_suresi_p95,2446,ms,deney=gec30 · 151 dolu yığın · en büyük 3030 ms
+2026-12-07 01:10:40,akis_log,a1_alarm_uyari_gecikmesi_p95,4586,ms,deney=gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 6037 ms · kartın sınırı 5000 ms
+2026-12-07 01:10:40,akis_log,a1_alarm_islenen_satir_hizi,99,satır/s,deney=gec30 · yığın başına ortalama · en büyük 182
+2026-12-07 01:10:40,akis_log,a1_alarm_yigin_suresi_dagilimi,982,ms,"deney=gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 58, 'getBatch': 2, 'commitOffsets': 74, 'latestOffset': 12, 'addBatch': 982, 'walCommit': 78}"
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_okunan_ileti,15027,ileti,deney=gec30 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=0.3
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=gec30 · okunanın %0.00'i
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_tekrar_ayiklanan,27,satır,deney=gec30
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_ortalama_tetik_suresi,3905,ms,deney=gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_yigin_suresi_p95,7290,ms,deney=gec30 · 31 dolu yığın · en büyük 12051 ms
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,17632,ms,deney=gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 22051 ms · kartın sınırı 5000 ms
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_islenen_satir_hizi,166,satır/s,deney=gec30 · yığın başına ortalama · en büyük 279
+2026-12-07 01:10:40,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,3585,ms,"deney=gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 39, 'getBatch': 1, 'commitOffsets': 84, 'latestOffset': 15, 'addBatch': 3585, 'walCommit': 87}"
+2026-12-07 01:10:40,akis_log,a1_5xx_okunan_ileti,15027,ileti,deney=gec30 · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3 gec-orani=0.3
+2026-12-07 01:10:40,akis_log,a1_5xx_watermark_atilan,0,satır,deney=gec30 · okunanın %0.00'i
+2026-12-07 01:10:40,akis_log,a1_5xx_tekrar_ayiklanan,27,satır,deney=gec30
+2026-12-07 01:10:40,akis_log,a1_5xx_ortalama_tetik_suresi,5787,ms,deney=gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:10:40,akis_log,a1_5xx_yigin_suresi_p95,10241,ms,deney=gec30 · 31 dolu yığın · en büyük 16055 ms
+2026-12-07 01:10:40,akis_log,a1_5xx_uyari_gecikmesi_p95,20716,ms,deney=gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 26300 ms · kartın sınırı 5000 ms
+2026-12-07 01:10:40,akis_log,a1_5xx_islenen_satir_hizi,109,satır/s,deney=gec30 · yığın başına ortalama · en büyük 226
+2026-12-07 01:10:40,akis_log,a1_5xx_yigin_suresi_dagilimi,5424,ms,"deney=gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 64, 'getBatch': 12, 'commitOffsets': 73, 'latestOffset': 20, 'addBatch': 5424, 'walCommit': 74}"
+2026-12-07 01:10:40,akis_log,a1_alarm_bildirimi,0,alarm,deney=gec30 · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s gec-orani=0.3
+2026-12-07 01:11:02,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=gec30
+2026-12-07 01:11:02,akis_kontrol,a1_sayilan_olay,14991,olay,deney=gec30
+2026-12-07 01:11:02,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=gec30
+2026-12-07 01:11:02,akis_kontrol,a2_commit_sayisi,33,sürüm,deney=gec30
+2026-12-07 01:11:02,akis_kontrol,a2_kesin_cevap_gecikmesi,140.4,s,deney=gec30 · 5 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 140.0 · en küçük 140.0 · en büyük 142.1 (watermark + kayıt tetiği)
+2026-12-07 01:11:02,akis_kontrol,gonderilen_eksi_sayilan,9,olay,"deney=gec30 · gönderilen 15,000 · %0.06 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:17:40,akis_log,a1_alarm_okunan_ileti,15021,ileti,"deney=wm1 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=kart(0.01)"
+2026-12-07 01:17:40,akis_log,a1_alarm_watermark_atilan,88,satır,deney=wm1 · okunanın %0.59'i
+2026-12-07 01:17:40,akis_log,a1_alarm_tekrar_ayiklanan,21,satır,deney=wm1
+2026-12-07 01:17:40,akis_log,a1_alarm_ortalama_tetik_suresi,1023,ms,deney=wm1 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:17:40,akis_log,a1_alarm_yigin_suresi_p95,2043,ms,deney=wm1 · 148 dolu yığın · en büyük 4180 ms
+2026-12-07 01:17:40,akis_log,a1_alarm_uyari_gecikmesi_p95,4480,ms,deney=wm1 · üst sınır = yığın aralığı + yığın süresi · en büyük 6918 ms · kartın sınırı 5000 ms
+2026-12-07 01:17:40,akis_log,a1_alarm_islenen_satir_hizi,111,satır/s,deney=wm1 · yığın başına ortalama · en büyük 137
+2026-12-07 01:17:40,akis_log,a1_alarm_yigin_suresi_dagilimi,909,ms,"deney=wm1 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 59, 'getBatch': 5, 'commitOffsets': 45, 'latestOffset': 14, 'addBatch': 909, 'walCommit': 46}"
+2026-12-07 01:17:40,akis_log,a2_anlik_okunan_ileti,15021,ileti,"deney=wm1 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=kart(0.01)"
+2026-12-07 01:17:40,akis_log,a2_anlik_watermark_atilan,88,satır,deney=wm1 · okunanın %0.59'i
+2026-12-07 01:17:40,akis_log,a2_anlik_tekrar_ayiklanan,21,satır,deney=wm1
+2026-12-07 01:17:40,akis_log,a2_anlik_ortalama_tetik_suresi,972,ms,deney=wm1 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:17:40,akis_log,a2_anlik_yigin_suresi_p95,2089,ms,deney=wm1 · 149 dolu yığın · en büyük 4535 ms
+2026-12-07 01:17:40,akis_log,a2_anlik_uyari_gecikmesi_p95,3912,ms,deney=wm1 · üst sınır = yığın aralığı + yığın süresi · en büyük 7225 ms · kartın sınırı 5000 ms
+2026-12-07 01:17:40,akis_log,a2_anlik_islenen_satir_hizi,117,satır/s,deney=wm1 · yığın başına ortalama · en büyük 143
+2026-12-07 01:17:40,akis_log,a2_anlik_yigin_suresi_dagilimi,872,ms,"deney=wm1 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 43, 'getBatch': 5, 'commitOffsets': 46, 'latestOffset': 12, 'addBatch': 872, 'walCommit': 46}"
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_okunan_ileti,15021,ileti,"deney=wm1 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=kart(0.01)"
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_watermark_atilan,70,satır,deney=wm1 · okunanın %0.47'i
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_tekrar_ayiklanan,21,satır,deney=wm1
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2885,ms,deney=wm1 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_yigin_suresi_p95,5303,ms,deney=wm1 · 31 dolu yığın · en büyük 11188 ms
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,13862,ms,deney=wm1 · üst sınır = yığın aralığı + yığın süresi · en büyük 16493 ms · kartın sınırı 5000 ms
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_islenen_satir_hizi,214,satır/s,deney=wm1 · yığın başına ortalama · en büyük 399
+2026-12-07 01:17:40,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2897,ms,"deney=wm1 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 40, 'getBatch': 6, 'commitOffsets': 52, 'latestOffset': 12, 'addBatch': 2897, 'walCommit': 51}"
+2026-12-07 01:17:40,akis_log,a1_5xx_okunan_ileti,15021,ileti,"deney=wm1 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=kart(0.01)"
+2026-12-07 01:17:40,akis_log,a1_5xx_watermark_atilan,64,satır,deney=wm1 · okunanın %0.43'i
+2026-12-07 01:17:40,akis_log,a1_5xx_tekrar_ayiklanan,21,satır,deney=wm1
+2026-12-07 01:17:40,akis_log,a1_5xx_ortalama_tetik_suresi,4292,ms,deney=wm1 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:17:40,akis_log,a1_5xx_yigin_suresi_p95,8929,ms,deney=wm1 · 30 dolu yığın · en büyük 15661 ms
+2026-12-07 01:17:40,akis_log,a1_5xx_uyari_gecikmesi_p95,19222,ms,deney=wm1 · üst sınır = yığın aralığı + yığın süresi · en büyük 25951 ms · kartın sınırı 5000 ms
+2026-12-07 01:17:40,akis_log,a1_5xx_islenen_satir_hizi,139,satır/s,deney=wm1 · yığın başına ortalama · en büyük 234
+2026-12-07 01:17:40,akis_log,a1_5xx_yigin_suresi_dagilimi,4427,ms,"deney=wm1 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 93, 'getBatch': 40, 'commitOffsets': 44, 'latestOffset': 50, 'addBatch': 4427, 'walCommit': 46}"
+2026-12-07 01:17:40,akis_log,a1_alarm_bildirimi,0,alarm,"deney=wm1 · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s watermark=1dk,gec-orani=kart(0.01)"
+2026-12-07 01:17:59,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=wm1
+2026-12-07 01:17:59,akis_kontrol,a1_sayilan_olay,14930,olay,deney=wm1
+2026-12-07 01:17:59,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=wm1
+2026-12-07 01:17:59,akis_kontrol,a2_commit_sayisi,33,sürüm,deney=wm1
+2026-12-07 01:18:00,akis_kontrol,a2_kesin_cevap_gecikmesi,84.9,s,deney=wm1 · 6 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 80.0 · en küçük 70.0 · en büyük 119.5 (watermark + kayıt tetiği)
+2026-12-07 01:18:00,akis_kontrol,gonderilen_eksi_sayilan,70,olay,"deney=wm1 · gönderilen 15,000 · %0.47 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:24:49,akis_log,a1_alarm_okunan_ileti,15032,ileti,"deney=wm1_gec30 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=0.3"
+2026-12-07 01:24:49,akis_log,a1_alarm_watermark_atilan,2824,satır,deney=wm1_gec30 · okunanın %18.79'i
+2026-12-07 01:24:49,akis_log,a1_alarm_tekrar_ayiklanan,25,satır,deney=wm1_gec30
+2026-12-07 01:24:49,akis_log,a1_alarm_ortalama_tetik_suresi,922,ms,deney=wm1_gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:24:49,akis_log,a1_alarm_yigin_suresi_p95,1979,ms,deney=wm1_gec30 · 151 dolu yığın · en büyük 2613 ms
+2026-12-07 01:24:49,akis_log,a1_alarm_uyari_gecikmesi_p95,4096,ms,deney=wm1_gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 5204 ms · kartın sınırı 5000 ms
+2026-12-07 01:24:49,akis_log,a1_alarm_islenen_satir_hizi,133,satır/s,deney=wm1_gec30 · yığın başına ortalama · en büyük 379
+2026-12-07 01:24:49,akis_log,a1_alarm_yigin_suresi_dagilimi,786,ms,"deney=wm1_gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 37, 'getBatch': 2, 'commitOffsets': 51, 'latestOffset': 8, 'addBatch': 786, 'walCommit': 56}"
+2026-12-07 01:24:49,akis_log,a2_anlik_okunan_ileti,15032,ileti,"deney=wm1_gec30 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=0.3"
+2026-12-07 01:24:49,akis_log,a2_anlik_watermark_atilan,2820,satır,deney=wm1_gec30 · okunanın %18.76'i
+2026-12-07 01:24:49,akis_log,a2_anlik_tekrar_ayiklanan,25,satır,deney=wm1_gec30
+2026-12-07 01:24:49,akis_log,a2_anlik_ortalama_tetik_suresi,806,ms,deney=wm1_gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:24:49,akis_log,a2_anlik_yigin_suresi_p95,1783,ms,deney=wm1_gec30 · 151 dolu yığın · en büyük 2391 ms
+2026-12-07 01:24:49,akis_log,a2_anlik_uyari_gecikmesi_p95,3967,ms,deney=wm1_gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 4390 ms · kartın sınırı 5000 ms
+2026-12-07 01:24:49,akis_log,a2_anlik_islenen_satir_hizi,169,satır/s,deney=wm1_gec30 · yığın başına ortalama · en büyük 495
+2026-12-07 01:24:50,akis_log,a2_anlik_yigin_suresi_dagilimi,681,ms,"deney=wm1_gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 24, 'getBatch': 2, 'commitOffsets': 53, 'latestOffset': 7, 'addBatch': 681, 'walCommit': 56}"
+2026-12-07 01:24:50,akis_log,a1_5xx_okunan_ileti,15032,ileti,"deney=wm1_gec30 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=0.3"
+2026-12-07 01:24:50,akis_log,a1_5xx_watermark_atilan,2182,satır,deney=wm1_gec30 · okunanın %14.52'i
+2026-12-07 01:24:50,akis_log,a1_5xx_tekrar_ayiklanan,26,satır,deney=wm1_gec30
+2026-12-07 01:24:50,akis_log,a1_5xx_ortalama_tetik_suresi,4145,ms,deney=wm1_gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:24:50,akis_log,a1_5xx_yigin_suresi_p95,7598,ms,deney=wm1_gec30 · 31 dolu yığın · en büyük 9394 ms
+2026-12-07 01:24:50,akis_log,a1_5xx_uyari_gecikmesi_p95,17598,ms,deney=wm1_gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 19395 ms · kartın sınırı 5000 ms
+2026-12-07 01:24:50,akis_log,a1_5xx_islenen_satir_hizi,136,satır/s,deney=wm1_gec30 · yığın başına ortalama · en büyük 215
+2026-12-07 01:24:50,akis_log,a1_5xx_yigin_suresi_dagilimi,4042,ms,"deney=wm1_gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 45, 'getBatch': 6, 'commitOffsets': 54, 'latestOffset': 17, 'addBatch': 4042, 'walCommit': 66}"
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_okunan_ileti,15032,ileti,"deney=wm1_gec30 · watermark=1 minute tetik=2 seconds checkpoint=yerel durum_bolum=3 watermark=1dk,gec-orani=0.3"
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_watermark_atilan,2182,satır,deney=wm1_gec30 · okunanın %14.52'i
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_tekrar_ayiklanan,26,satır,deney=wm1_gec30
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2820,ms,deney=wm1_gec30 · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_yigin_suresi_p95,5444,ms,deney=wm1_gec30 · 31 dolu yığın · en büyük 8785 ms
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,15444,ms,deney=wm1_gec30 · üst sınır = yığın aralığı + yığın süresi · en büyük 18785 ms · kartın sınırı 5000 ms
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_islenen_satir_hizi,229,satır/s,deney=wm1_gec30 · yığın başına ortalama · en büyük 363
+2026-12-07 01:24:50,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2745,ms,"deney=wm1_gec30 · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 23, 'getBatch': 1, 'commitOffsets': 59, 'latestOffset': 8, 'addBatch': 2745, 'walCommit': 67}"
+2026-12-07 01:24:50,akis_log,a1_alarm_bildirimi,0,alarm,"deney=wm1_gec30 · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s watermark=1dk,gec-orani=0.3"
+2026-12-07 01:25:12,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=wm1_gec30
+2026-12-07 01:25:12,akis_kontrol,a1_sayilan_olay,12814,olay,deney=wm1_gec30
+2026-12-07 01:25:12,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=wm1_gec30
+2026-12-07 01:25:12,akis_kontrol,a2_commit_sayisi,33,sürüm,deney=wm1_gec30
+2026-12-07 01:25:13,akis_kontrol,a2_kesin_cevap_gecikmesi,86.7,s,deney=wm1_gec30 · 6 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 80.0 · en küçük 80.0 · en büyük 120.0 (watermark + kayıt tetiği)
+2026-12-07 01:25:13,akis_kontrol,gonderilen_eksi_sayilan,2186,olay,"deney=wm1_gec30 · gönderilen 15,000 · %14.57 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:33:34,akis_log,a1_alarm_okunan_ileti,13676,ileti,deney=yb · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-07 01:33:34,akis_log,a1_alarm_watermark_atilan,0,satır,deney=yb · okunanın %0.00'i
+2026-12-07 01:33:34,akis_log,a1_alarm_tekrar_ayiklanan,26,satır,deney=yb
+2026-12-07 01:33:34,akis_log,a1_alarm_ortalama_tetik_suresi,630,ms,deney=yb · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:33:34,akis_log,a1_alarm_yigin_suresi_p95,1088,ms,deney=yb · 126 dolu yığın · en büyük 3619 ms
+2026-12-07 01:33:34,akis_log,a1_alarm_uyari_gecikmesi_p95,3040,ms,deney=yb · üst sınır = yığın aralığı + yığın süresi · en büyük 5279 ms · kartın sınırı 5000 ms
+2026-12-07 01:33:34,akis_log,a1_alarm_islenen_satir_hizi,198,satır/s,deney=yb · yığın başına ortalama · en büyük 807
+2026-12-07 01:33:34,akis_log,a1_alarm_yigin_suresi_dagilimi,528,ms,"deney=yb · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 28, 'getBatch': 2, 'addBatch': 528, 'commitOffsets': 34, 'latestOffset': 4, 'walCommit': 32}"
+2026-12-07 01:33:34,akis_log,a2_anlik_okunan_ileti,13676,ileti,deney=yb · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-07 01:33:34,akis_log,a2_anlik_watermark_atilan,0,satır,deney=yb · okunanın %0.00'i
+2026-12-07 01:33:34,akis_log,a2_anlik_tekrar_ayiklanan,26,satır,deney=yb
+2026-12-07 01:33:34,akis_log,a2_anlik_ortalama_tetik_suresi,551,ms,deney=yb · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:33:34,akis_log,a2_anlik_yigin_suresi_p95,1023,ms,deney=yb · 126 dolu yığın · en büyük 3667 ms
+2026-12-07 01:33:34,akis_log,a2_anlik_uyari_gecikmesi_p95,2948,ms,deney=yb · üst sınır = yığın aralığı + yığın süresi · en büyük 5214 ms · kartın sınırı 5000 ms
+2026-12-07 01:33:34,akis_log,a2_anlik_islenen_satir_hizi,225,satır/s,deney=yb · yığın başına ortalama · en büyük 843
+2026-12-07 01:33:34,akis_log,a2_anlik_yigin_suresi_dagilimi,457,ms,"deney=yb · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 20, 'getBatch': 1, 'addBatch': 457, 'commitOffsets': 34, 'latestOffset': 4, 'walCommit': 32}"
+2026-12-07 01:33:34,akis_log,a1_5xx_okunan_ileti,13876,ileti,deney=yb · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-07 01:33:34,akis_log,a1_5xx_watermark_atilan,0,satır,deney=yb · okunanın %0.00'i
+2026-12-07 01:33:34,akis_log,a1_5xx_tekrar_ayiklanan,26,satır,deney=yb
+2026-12-07 01:33:34,akis_log,a1_5xx_ortalama_tetik_suresi,4521,ms,deney=yb · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:33:34,akis_log,a1_5xx_yigin_suresi_p95,5727,ms,deney=yb · 27 dolu yığın · en büyük 10767 ms
+2026-12-07 01:33:34,akis_log,a1_5xx_uyari_gecikmesi_p95,15652,ms,deney=yb · üst sınır = yığın aralığı + yığın süresi · en büyük 15728 ms · kartın sınırı 5000 ms
+2026-12-07 01:33:34,akis_log,a1_5xx_islenen_satir_hizi,113,satır/s,deney=yb · yığın başına ortalama · en büyük 135
+2026-12-07 01:33:34,akis_log,a1_5xx_yigin_suresi_dagilimi,4291,ms,"deney=yb · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 23, 'getBatch': 1, 'commitOffsets': 38, 'latestOffset': 17, 'addBatch': 4291, 'walCommit': 32}"
+2026-12-07 01:33:34,akis_log,a2_yavas_yol_okunan_ileti,13876,ileti,deney=yb · watermark=2 minutes tetik=2 seconds checkpoint=yerel durum_bolum=3
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_watermark_atilan,0,satır,deney=yb · okunanın %0.00'i
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_tekrar_ayiklanan,26,satır,deney=yb
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_ortalama_tetik_suresi,2579,ms,deney=yb · uyarı gecikmesi ≈ tetik aralığı + bu süre
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_yigin_suresi_p95,5563,ms,deney=yb · 26 dolu yığın · en büyük 7310 ms
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_uyari_gecikmesi_p95,14775,ms,deney=yb · üst sınır = yığın aralığı + yığın süresi · en büyük 15564 ms · kartın sınırı 5000 ms
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_islenen_satir_hizi,235,satır/s,deney=yb · yığın başına ortalama · en büyük 312
+2026-12-07 01:33:35,akis_log,a2_yavas_yol_yigin_suresi_dagilimi,2433,ms,"deney=yb · addBatch (hesap + çıktı yazma) ortalaması · bütün parçalar: {'queryPlanning': 15, 'commitOffsets': 35, 'latestOffset': 4, 'addBatch': 2433, 'walCommit': 32, 'getBatch': 1}"
+2026-12-07 01:33:35,akis_log,a1_alarm_bildirimi,0,alarm,deney=yb · 5xx eşiği 0 · tepe bayrağı 0 · eşik %20 · tepe > 50×4 olay/s
+2026-12-07 01:33:54,akis_kontrol,a1_iki_kez_yazilan_pencere,0,pencere,deney=yb
+2026-12-07 01:33:54,akis_kontrol,a1_sayilan_olay,20994,olay,deney=yb
+2026-12-07 01:33:54,akis_kontrol,a2_iki_kez_yazilan_pencere,0,satır,deney=yb
+2026-12-07 01:33:54,akis_kontrol,a2_commit_sayisi,43,sürüm,deney=yb
+2026-12-07 01:33:54,akis_kontrol,a2_kesin_cevap_gecikmesi,143.3,s,deney=yb · 7 pencere · pencere bitişinden Delta'ya yazılmaya · medyan 140.0 · en küçük 140.0 · en büyük 162.8 (watermark + kayıt tetiği)
+2026-12-07 01:33:54,akis_kontrol,gonderilen_eksi_sayilan,6,olay,"deney=yb · gönderilen 21,000 · %0.03 (eksi = fazla sayım, artı = kayıp/kirli/geç)"
+2026-12-07 01:34:25,akis_yeniden_baslatma,cokme_oncesi_okunan,7359,ileti,deney=yb · 1. çalıştırma kill -9 ile öldürüldü (150 s sonra); son tamamlanan yığın #74 (a1_alarm) · iş günlüğünden
+2026-12-07 01:34:25,akis_yeniden_baslatma,cokme_sonrasi_okunan,13676,ileti,"deney=yb · aynı komut + aynı checkpoint, 15 s sonra; ilk yığınlar #75 (100 ileti, yeniden işlendi) ve #76 (1 302 ileti, kesintide biriken)"
+2026-12-07 01:34:25,akis_yeniden_baslatma,toplam_okunan,21035,ileti,deney=yb · 7 359 + 13 676 = gönderilen 21 000 + tekrar 35 (9 + 26) → her ileti tam bir kez okundu
