@@ -20,7 +20,7 @@ MongoDB (servis deposu) · Elasticsearch + Kibana (arama ve pano).
 3. KVKK gereği `KVKK_TUZ` sabit değeri koddan (`is/ortak_log.py`) kaldırıldı; `.env` dosyasından (`docker-compose.yml` → `spark` servisi) okunur. Açık depoda yalnızca `.env.example` yer alır.
 4. Toplu hat grubun kararlarına göre değişti: `is/toplu_log.py` — T1'e haftanın günü, T2'ye en üst %1 IP payı, A1 eşiği için 5 dakikalık pencere ölçümü, `--ui-bekle`; varsayılanlar `--join broadcast` ve `--kodek zstd`. `is/bicim_deneyi.py` — `--sira` (kodek deneme sırası). `analiz/grafikler.py` — Şekil 1b (haftanın günü) ve Şekil 5 (IP payı).
 5. Akış hattı (Aşama 3): `docker-compose.yml`'de `spark` servisine `spark-checkpoint:/checkpoint` birimi eklendi (akış checkpoint'i yerel diskte — S3'te her yığın 13–23 s sürdü; ilk kez `docker compose up -d` gerekir). `is/akis_log.py` — eşik %20, tetik 2 s, A1'de ayrı uyarı yolu (`a1_alarm` → Kafka `alarmlar`) ve kayıt yolu (`a1_5xx` → Delta, `--kayit-tetik 10 s`), olgun pencere şartı, göreli tepe bayrağı (`--normal-hiz`, `--tepe-carpani`), `--checkpoint`, `--durum-bolum`, yığın süresi / uyarı gecikmesi ölçümleri; A2'de anlık yol (`a2_anlik` → Kafka `yavas_yollar`, update) ve kesin yol (Delta, append, 10 s, `yazilma` sütunu). `is/akis_kontrol.py` — kesin A2 cevabının gecikmesi. Yeni: `is/kafka_bolum_deneyi.py`.
-6. Servis deposu (Aşama 4): `araclar/mongo_log.py` — üçüncü erişim deseni (E3), referans modeliyle karşılaştırma, indeksli ↔ indekssiz ölçüm (incelenen belge sayısıyla), iki kez yükleme kanıtı, `--olcek-gun`.
+6. Servis deposu (Aşama 4): `araclar/mongo_log.py` — üçüncü erişim deseni (E3), referans modeliyle karşılaştırma, indeksli ↔ indekssiz ölçüm (incelenen belge sayısıyla), iki kez yükleme kanıtı, `--olcek-gun`. `araclar/es_log.py` — `yol.standart` karşılaştırma alanı, üç yol yöntemi, `dynamic: strict` + ham IP sınaması, yenileme açık ↔ kapalı (`--karsilastir`), Parquet'e göre boyut. Yeni: `araclar/kibana_pano.py`.
 
 ## 1. Ortamı kurun ve doğrulayın
 
@@ -79,8 +79,9 @@ docker compose exec araclar python analiz/grafikler.py
 
 ```bash
 docker compose exec araclar python araclar/mongo_log.py --sinir-ms 50 --olcek-gun 1095   # Z6: p50/p99, gömme ↔ referans, indeks önce/sonra, 1095 günlük (sentetik) ölçek
-docker compose exec araclar python araclar/es_log.py                                      # Z9
-# Kibana: http://localhost:5601 → Data View "web-loglari", zaman alanı olay_zamani
+docker compose exec araclar python araclar/es_log.py --karsilastir                        # Z9: son günü yükle (yenileme açık ↔ kapalı), 3 yol yöntemi, strict sınaması, sorgular
+docker compose exec araclar python araclar/kibana_pano.py                                 # Z9: Data View + 4 Lens görseli + Dashboard (bsm461-pano)
+# Kibana: http://localhost:5601/app/dashboards#/view/bsm461-pano  (ekran görüntüsü: kanit/kibana-pano.png)
 ```
 
 ## 4. Akış hattı

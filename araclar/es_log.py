@@ -4,6 +4,11 @@
   docker compose --profile arama up -d                  # Kibana panosu da: --profile pano
   docker compose exec araclar python araclar/es_log.py                       # en son günün olayları
   docker compose exec araclar python araclar/es_log.py --gun 2026-10-20 --adet 300000
+  docker compose exec araclar python araclar/es_log.py --karsilastir         # + yenileme açık ↔ kapalı yükleme
+
+Kararların ölçümle gerekçesi (rapor Bölüm 9.2): yol için üç yöntem (path_hierarchy terimi, keyword prefix,
+standard analizör) aynı soruda doğruluk ve hızla karşılaştırılır; `dynamic: strict` ham IP içeren bir belgeyle sınanır;
+indeks boyutu aynı günün Parquet boyutuyla karşılaştırılır.
 
 Kaynak: toplu_log.py'nin yazdığı s3://islenmis/log/ (Parquet) — DuckDB ile okunur (Spark'a ES bağlayıcısı gerekmez).
 Ham IP Elasticsearch'e de girmez (KVKK): yalnızca ip_ag (son bölüm sıfır) ve ip_takma.
@@ -29,6 +34,7 @@ INDEKS = "web-loglari"
 # TODO (Z9): eşleme ve analizör sizin kararınız — raporda gerekçelendirin.
 #  • yol: keyword (tam eşleşme, toplama) + yol.hiyerarsi: path_hierarchy analizörü
 #    "/api/stok/42" → ["/api", "/api/stok", "/api/stok/42"] → "/api altındaki bütün istekler" tek terim sorgusudur
+#  • yol.standart: yalnızca KARŞILAŞTIRMA için standard analizör ("/api/stok/42" → api, stok, 42)
 #  • ajan: text (serbest arama) + ajan.ham: keyword (toplama)
 #  • dynamic: strict → beklenmeyen alan gelirse indeksleme hata verir (eşleme kendiliğinden büyümez)
 AYAR = {
@@ -39,7 +45,8 @@ AYAR = {
         "olay_zamani": {"type": "date"}, "tarih": {"type": "keyword"}, "tr_saat": {"type": "byte"},
         "ip_ag": {"type": "ip"}, "ip_takma": {"type": "keyword"},
         "yontem": {"type": "keyword"},
-        "yol": {"type": "keyword", "fields": {"hiyerarsi": {"type": "text", "analyzer": "yol_hiyerarsi"}}},
+        "yol": {"type": "keyword", "fields": {"hiyerarsi": {"type": "text", "analyzer": "yol_hiyerarsi"},
+                                              "standart": {"type": "text", "analyzer": "standard"}}},
         "yol_kalip": {"type": "keyword"},
         "durum": {"type": "short"}, "bayt": {"type": "long"}, "sure_ms": {"type": "float"},
         "ajan": {"type": "text", "fields": {"ham": {"type": "keyword"}}},
@@ -85,7 +92,9 @@ def zamanla(fonk, tekrar):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gun", default=None, help="yüklenecek gün (yyyy-aa-gg); varsayılan: en son gün")
-    ap.add_argument("--adet", type=int, default=200_000, help="en fazla kaç olay yüklensin")
+    ap.add_argument("--adet", type=int, default=250_000, help="en fazla kaç olay yüklensin (bir gün ≈ 214 bin)")
+    ap.add_argument("--karsilastir", action="store_true",
+                    help="önce yenileme (refresh) 1 s açıkken yükle ve hızını ölç, sonra kapalıyken yeniden yükle")
     ap.add_argument("--tekrar", type=int, default=50, help="sorgu gecikmesi ölçümünde tekrar")
     a = ap.parse_args()
 
@@ -93,26 +102,67 @@ def main():
     gun = a.gun or c.execute("SELECT max(CAST(tarih AS VARCHAR)) FROM read_parquet("
                              "'s3://islenmis/log/*/*.parquet', hive_partitioning = true)").fetchone()[0]
     es = Elasticsearch(ES_ADRES, request_timeout=120)
-    if es.indices.exists(index=INDEKS):
-        es.indices.delete(index=INDEKS)
-    es.indices.create(index=INDEKS, **AYAR)
-    es.indices.put_settings(index=INDEKS, settings={"refresh_interval": "-1"})   # toplu yüklemede yenileme kapalı
 
-    print(f"→ {gun} günü yükleniyor (en fazla {a.adet:,} olay)…")
-    t0 = time.perf_counter()
-    basarili, _ = helpers.bulk(es, belgeler(c, gun, a.adet), chunk_size=5000, stats_only=True)
-    sure = time.perf_counter() - t0
-    es.indices.put_settings(index=INDEKS, settings={"refresh_interval": "1s"})
-    es.indices.refresh(index=INDEKS)
+    def yukle(yenileme):
+        if es.indices.exists(index=INDEKS):
+            es.indices.delete(index=INDEKS)
+        es.indices.create(index=INDEKS, **AYAR)
+        es.indices.put_settings(index=INDEKS, settings={"refresh_interval": yenileme})
+        print(f"→ {gun} günü yükleniyor (en fazla {a.adet:,} olay, refresh_interval={yenileme})…")
+        t0 = time.perf_counter()
+        n, _ = helpers.bulk(es, belgeler(c, gun, a.adet), chunk_size=5000, stats_only=True)
+        sure = time.perf_counter() - t0
+        es.indices.put_settings(index=INDEKS, settings={"refresh_interval": "1s"})
+        es.indices.refresh(index=INDEKS)
+        durum = "açık (1 s)" if yenileme != "-1" else "kapalı"
+        olcum_yaz(IS, f"es_indeksleme_hizi_yenileme_{'acik' if yenileme != '-1' else 'kapali'}", round(n / sure),
+                  "belge/s", f"{n:,} belge · {sure:.1f} s · yükleme sırasında refresh {durum}")
+        return n
+
+    if a.karsilastir:
+        yukle("1s")
+    basarili = yukle("-1")                    # toplu yüklemede yenileme kapalı (son hâl)
     olcum_yaz(IS, "es_indekslenen_belge", basarili, "belge", f"gün {gun}")
-    olcum_yaz(IS, "es_indeksleme_hizi", round(basarili / sure), "belge/s", f"{sure:.1f} s · refresh kapalıyken")
+    es.indices.forcemerge(index=INDEKS, max_num_segments=1)
     boyut = es.indices.stats(index=INDEKS)["indices"][INDEKS]["total"]["store"]["size_in_bytes"]
-    olcum_yaz(IS, "es_indeks_boyutu", round(boyut / 1024 / 1024, 1), "MB", f"{basarili:,} belge")
+    pq = c.execute(f"""SELECT sum(total_compressed_size) FROM parquet_metadata(
+                       's3://islenmis/log/tarih={gun}/*.parquet')""").fetchone()[0] or 0
+    olcum_yaz(IS, "es_indeks_boyutu", round(boyut / 1024 / 1024, 1), "MB",
+              f"{basarili:,} belge · {boyut / max(basarili, 1):.0f} bayt/belge · aynı günün zstd Parquet'i "
+              f"{pq / 1024 / 1024:.1f} MB (sütun verisi) → ES ≈ {boyut / max(pq, 1):.1f} kat")
+
+    # KVKK + dynamic: strict sınaması: eşlemede olmayan bir alanla (ham IP) belge gönder → reddedilmeli
+    try:
+        es.index(index=INDEKS, document={"olay_zamani": "2026-12-02T10:00:00Z", "ip": "10.1.2.3"})
+        olcum_yaz(IS, "es_strict_ham_ip_belgesi", "KABUL EDİLDİ", "", "beklenmeyen alan eşlemeye eklendi ❌")
+    except Exception as hata:
+        tur = getattr(hata, "error", None) or type(hata).__name__
+        olcum_yaz(IS, "es_strict_ham_ip_belgesi", "REDDEDİLDİ", "", f"{tur} · 'ip' alanı eşlemede yok → belge yazılmadı ✅")
+    alanlar = es.indices.get_mapping(index=INDEKS)[INDEKS]["mappings"]["properties"]
+    olcum_yaz(IS, "es_eslemede_ham_ip_alani", "yok" if "ip" not in alanlar else "VAR", "",
+              f"eşlemedeki IP alanları: {[k for k in alanlar if k.startswith('ip')]}")
 
     # Analizör ne yapıyor?
     for analizor in ("yol_hiyerarsi", "standard"):
         b = es.indices.analyze(index=INDEKS, analyzer=analizor, text="/api/stok/42")["tokens"]
         print(f"  '/api/stok/42' → {analizor}: {[t['token'] for t in b]}")
+
+    # ── Yol için üç yöntem: "/api altındaki bütün istekler" aynı soru, üç sorgu ──
+    yontemler = {
+        "path_hierarchy_terim": {"term": {"yol.hiyerarsi": "/api"}},
+        "keyword_prefix": {"prefix": {"yol": "/api"}},
+        "standard_match": {"match": {"yol.standart": "api"}},
+    }
+    for ad, q in yontemler.items():
+        n = es.count(index=INDEKS, query=q)["count"]
+        sureler = zamanla(lambda: es.search(index=INDEKS, query=q, size=0, track_total_hits=True), a.tekrar)
+        olcum_yaz(IS, f"es_yol_{ad}", n, "sonuç", f"/api altındaki istekler · p50 {yuzdelik(sureler, 50):.1f} ms · "
+                  f"p99 {yuzdelik(sureler, 99):.1f} ms · {a.tekrar} tekrar")
+    # Yöntemlerin farkı: "/apiler" gibi bir yol prefix'e takılır; "/yardim/api" standard'a takılır
+    for metin in ("/api/stok/42", "/apiler/1", "/yardim/api"):
+        for analizor in ("yol_hiyerarsi", "standard"):
+            b = es.indices.analyze(index=INDEKS, analyzer=analizor, text=metin)["tokens"]
+            print(f"  '{metin}' → {analizor}: {[t['token'] for t in b]}")
 
     # ── Arama 1: /api altında 5xx veren en yavaş istekler (path_hierarchy sayesinde tek terim) ──
     q1 = {"bool": {"filter": [{"term": {"yol.hiyerarsi": "/api"}}, {"range": {"durum": {"gte": 500}}}]}}
@@ -128,6 +178,11 @@ def main():
     # ── Arama 2: serbest metin — ajanında "googlebot" geçen istekler ──
     r = es.search(index=INDEKS, query={"match": {"ajan": "googlebot"}}, size=0, track_total_hits=True)
     print(f"Arama 2 — ajanında 'googlebot': {r['hits']['total']['value']:,} istek")
+    olcum_yaz(IS, "es_arama2_googlebot_sonuc", r["hits"]["total"]["value"], "istek", "match ajan:googlebot")
+    sureler = zamanla(lambda: es.search(index=INDEKS, query={"match": {"ajan": "googlebot"}}, size=0,
+                                        track_total_hits=True), a.tekrar)
+    olcum_yaz(IS, "es_arama2_p99", round(yuzdelik(sureler, 99), 1), "ms",
+              f"{a.tekrar} tekrar · p50 {yuzdelik(sureler, 50):.1f} ms")
 
     # ── Toplama 1: yol başına istek, 5xx, ortalama ve p95 süre ──
     aggs1 = {"yollar": {"terms": {"field": "yol_kalip", "size": 20},
@@ -152,6 +207,12 @@ def main():
     print("\nToplama 2 — en çok 5xx görülen beş saat (UTC):")
     for k in saatler:
         print(f"  {k['key_as_string']}  5xx={k['hata']['doc_count']:,} / {k['doc_count']:,} istek")
+    k = saatler[0]
+    olcum_yaz(IS, "es_toplama2_en_cok_5xx_saat", k["hata"]["doc_count"], "5xx",
+              f"{k['key_as_string']} (UTC) · {k['doc_count']} istek · %{100 * k['hata']['doc_count'] / k['doc_count']:.1f}")
+    sureler = zamanla(lambda: es.search(index=INDEKS, size=0, aggs=aggs2), a.tekrar)
+    olcum_yaz(IS, "es_toplama2_p99", round(yuzdelik(sureler, 99), 1), "ms",
+              f"{a.tekrar} tekrar · p50 {yuzdelik(sureler, 50):.1f} ms")
 
 
 if __name__ == "__main__":

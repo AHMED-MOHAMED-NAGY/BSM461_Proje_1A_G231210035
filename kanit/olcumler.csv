@@ -767,3 +767,20 @@ zaman,is,olcum,deger,birim,aciklama
 2026-12-07 14:47:09,mongo_log,olcek_e2_indeksli_p99,0.617,ms,1000 sorgu · en büyük 0.77 ms · sınırın ALTINDA ✅ · IXSCAN
 2026-12-07 14:47:09,mongo_log,olcek_e3_yol_son7gun_p50,0.313,ms,"1000 sorgu · (yol_kalip, tarih) indeksi"
 2026-12-07 14:47:09,mongo_log,olcek_e3_yol_son7gun_p99,0.483,ms,"1000 sorgu · en büyük 0.80 ms · sınırın ALTINDA ✅ · (yol_kalip, tarih) indeksi"
+2026-12-07 14:51:28,es_log,es_indeksleme_hizi_yenileme_acik,28948,belge/s,"213,629 belge · 7.4 s · yükleme sırasında refresh açık (1 s)"
+2026-12-07 14:51:35,es_log,es_indeksleme_hizi_yenileme_kapali,34106,belge/s,"213,629 belge · 6.3 s · yükleme sırasında refresh kapalı"
+2026-12-07 14:51:35,es_log,es_indekslenen_belge,213629,belge,gün 2026-12-02
+2026-12-07 14:51:35,es_log,es_indeks_boyutu,24.9,MB,"213,629 belge · 122 bayt/belge · aynı günün zstd Parquet'i 3.0 MB (sütun verisi) → ES ≈ 8.4 kat"
+2026-12-07 14:51:35,es_log,es_strict_ham_ip_belgesi,REDDEDİLDİ,,strict_dynamic_mapping_exception · 'ip' alanı eşlemede yok → belge yazılmadı ✅
+2026-12-07 14:51:35,es_log,es_eslemede_ham_ip_alani,yok,,"eşlemedeki IP alanları: ['ip_ag', 'ip_takma']"
+2026-12-07 14:51:35,es_log,es_yol_path_hierarchy_terim,21910,sonuç,/api altındaki istekler · p50 1.6 ms · p99 11.7 ms · 50 tekrar
+2026-12-07 14:51:35,es_log,es_yol_keyword_prefix,21910,sonuç,/api altındaki istekler · p50 1.3 ms · p99 4.2 ms · 50 tekrar
+2026-12-07 14:51:35,es_log,es_yol_standard_match,21910,sonuç,/api altındaki istekler · p50 1.3 ms · p99 8.8 ms · 50 tekrar
+2026-12-07 14:51:36,es_log,es_arama1_p50,2.7,ms,50 tekrar
+2026-12-07 14:51:36,es_log,es_arama1_p99,5.7,ms,50 tekrar
+2026-12-07 14:51:36,es_log,es_arama2_googlebot_sonuc,35639,istek,match ajan:googlebot
+2026-12-07 14:51:36,es_log,es_arama2_p99,2.4,ms,50 tekrar · p50 1.3 ms
+2026-12-07 14:51:36,es_log,es_toplama1_p50,3.4,ms,50 tekrar
+2026-12-07 14:51:36,es_log,es_toplama1_p99,6.9,ms,50 tekrar
+2026-12-07 14:51:36,es_log,es_toplama2_en_cok_5xx_saat,2466,5xx,2026-12-02T12:00:00.000Z (UTC) · 10451 istek · %23.6
+2026-12-07 14:51:36,es_log,es_toplama2_p99,5.2,ms,50 tekrar · p50 2.2 ms
