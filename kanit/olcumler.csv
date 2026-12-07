@@ -741,3 +741,29 @@ zaman,is,olcum,deger,birim,aciklama
 2026-12-07 01:34:25,akis_yeniden_baslatma,cokme_oncesi_okunan,7359,ileti,deney=yb · 1. çalıştırma kill -9 ile öldürüldü (150 s sonra); son tamamlanan yığın #74 (a1_alarm) · iş günlüğünden
 2026-12-07 01:34:25,akis_yeniden_baslatma,cokme_sonrasi_okunan,13676,ileti,"deney=yb · aynı komut + aynı checkpoint, 15 s sonra; ilk yığınlar #75 (100 ileti, yeniden işlendi) ve #76 (1 302 ileti, kesintide biriken)"
 2026-12-07 01:34:25,akis_yeniden_baslatma,toplam_okunan,21035,ileti,deney=yb · 7 359 + 13 676 = gönderilen 21 000 + tekrar 35 (9 + 26) → her ileti tam bir kez okundu
+2026-12-07 14:47:01,mongo_log,mongo_yukleme_1_sonra_belge,182,belge,182 belge yazıldı · 0.12 s · upsert (_id = yol|tarih)
+2026-12-07 14:47:01,mongo_log,mongo_yukleme_2_sonra_belge,182,belge,182 belge yazıldı · 0.01 s · upsert (_id = yol|tarih)
+2026-12-07 14:47:01,mongo_log,mongo_ortalama_belge_boyutu,1948,bayt,gömme: 1 belge = 1 yol × 1 gün × 24 saat · koleksiyon 354662 bayt
+2026-12-07 14:47:02,mongo_log,e1_referans_24_belge_p50,0.321,ms,"1000 sorgu · referans modeli: 4368 saatlik belge, (yol_kalip, tarih, saat) indeksi"
+2026-12-07 14:47:02,mongo_log,e1_referans_24_belge_p99,0.558,ms,"1000 sorgu · en büyük 0.66 ms · sınırın ALTINDA ✅ · referans modeli: 4368 saatlik belge, (yol_kalip, tarih, saat) indeksi"
+2026-12-07 14:47:02,mongo_log,e1_tek_belge_p50,0.221,ms,"1000 sorgu · 182 belge · gömme modeli, _id okuması"
+2026-12-07 14:47:02,mongo_log,e1_tek_belge_p99,0.423,ms,"1000 sorgu · en büyük 0.52 ms · sınırın ALTINDA ✅ · 182 belge · gömme modeli, _id okuması"
+2026-12-07 14:47:02,mongo_log,e2_indekssiz_incelenen_belge,182,belge,COLLSCAN · 5 sonuç · 182 belge
+2026-12-07 14:47:03,mongo_log,e2_indekssiz_p50,0.313,ms,1000 sorgu · COLLSCAN
+2026-12-07 14:47:03,mongo_log,e2_indekssiz_p99,0.669,ms,1000 sorgu · en büyük 1.27 ms · sınırın ALTINDA ✅ · COLLSCAN
+2026-12-07 14:47:03,mongo_log,e2_indeksli_incelenen_belge,5,belge,IXSCAN · 5 sonuç · 182 belge
+2026-12-07 14:47:03,mongo_log,e2_indeksli_p50,0.257,ms,1000 sorgu · IXSCAN
+2026-12-07 14:47:03,mongo_log,e2_indeksli_p99,0.459,ms,1000 sorgu · en büyük 0.61 ms · sınırın ALTINDA ✅ · IXSCAN
+2026-12-07 14:47:03,mongo_log,e3_yol_son7gun_p50,0.302,ms,"1000 sorgu · (yol_kalip, tarih) indeksi"
+2026-12-07 14:47:03,mongo_log,e3_yol_son7gun_p99,0.556,ms,"1000 sorgu · en büyük 0.86 ms · sınırın ALTINDA ✅ · (yol_kalip, tarih) indeksi"
+2026-12-07 14:47:04,mongo_log,olcek_belge,14235,belge,SENTETİK: 1095 gün × 13 yol (14 günlük belgeler çoğaltıldı)
+2026-12-07 14:47:04,mongo_log,olcek_e1_tek_belge_p50,0.275,ms,"1000 sorgu · 14235 belge · gömme modeli, _id okuması"
+2026-12-07 14:47:04,mongo_log,olcek_e1_tek_belge_p99,0.459,ms,"1000 sorgu · en büyük 0.53 ms · sınırın ALTINDA ✅ · 14235 belge · gömme modeli, _id okuması"
+2026-12-07 14:47:04,mongo_log,olcek_e2_indekssiz_incelenen_belge,14235,belge,COLLSCAN · 5 sonuç · 14235 belge
+2026-12-07 14:47:08,mongo_log,olcek_e2_indekssiz_p50,3.923,ms,1000 sorgu · COLLSCAN
+2026-12-07 14:47:08,mongo_log,olcek_e2_indekssiz_p99,5.519,ms,1000 sorgu · en büyük 7.50 ms · sınırın ALTINDA ✅ · COLLSCAN
+2026-12-07 14:47:08,mongo_log,olcek_e2_indeksli_incelenen_belge,5,belge,IXSCAN · 5 sonuç · 14235 belge
+2026-12-07 14:47:08,mongo_log,olcek_e2_indeksli_p50,0.318,ms,1000 sorgu · IXSCAN
+2026-12-07 14:47:09,mongo_log,olcek_e2_indeksli_p99,0.617,ms,1000 sorgu · en büyük 0.77 ms · sınırın ALTINDA ✅ · IXSCAN
+2026-12-07 14:47:09,mongo_log,olcek_e3_yol_son7gun_p50,0.313,ms,"1000 sorgu · (yol_kalip, tarih) indeksi"
+2026-12-07 14:47:09,mongo_log,olcek_e3_yol_son7gun_p99,0.483,ms,"1000 sorgu · en büyük 0.80 ms · sınırın ALTINDA ✅ · (yol_kalip, tarih) indeksi"
