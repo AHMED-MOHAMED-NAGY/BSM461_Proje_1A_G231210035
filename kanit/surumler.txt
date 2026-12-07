@@ -1,9 +1,21 @@
-﻿CONTAINER           REPOSITORY                                      TAG                                     PLATFORM            IMAGE ID            SIZE                CREATED
-bsm461-araclar      bsm461-araclar                                  2                                       linux/amd64         a912db948ecd        223MB               13 minutes ago
-bsm461-es           docker.elastic.co/elasticsearch/elasticsearch   8.15.3                                  linux/amd64         01c1732062b4        672MB               5 minutes ago
-bsm461-kafka        apache/kafka                                    4.0.0                                   linux/amd64         3f7b939115cd        230MB               9 minutes ago
-bsm461-kibana       docker.elastic.co/kibana/kibana                 8.15.3                                  linux/amd64         43dffccc4085        413MB               5 minutes ago
-bsm461-mongo        mongo                                           7.0                                     linux/amd64         41e8195b2791        301MB               7 minutes ago
-bsm461-s3           chrislusf/seaweedfs                             4.48                                    linux/amd64         4e61d15fd359        194MB               10 minutes ago
-bsm461-s3-kur       bsm461-araclar                                  2                                       linux/amd64         a912db948ecd        223MB               13 minutes ago
-bsm461-spark        apache/spark                                    3.5.3-scala2.12-java17-python3-ubuntu   linux/amd64         a1f2c9dcecb3        657MB               6 minutes ago
+﻿Bilesen surumleri - olcum bilgisayari (Selim Altin: Intel Core i7-13650HX, 16 GB RAM, Windows 11, WSL 3.0.5, Docker Desktop 4.101.0 / Docker 29.10.1), 7 Aralik 2026
+
+CONTAINER           REPOSITORY                                      TAG                                     PLATFORM            IMAGE ID            SIZE                CREATED
+bsm461-araclar      bsm461-araclar                                  2                                       linux/amd64         9586ec8e1244        934MB               4 days ago
+bsm461-es           docker.elastic.co/elasticsearch/elasticsearch   8.15.3                                  linux/amd64         01c1732062b4        1.96GB              2 years ago
+bsm461-kafka        apache/kafka                                    4.0.0                                   linux/amd64         3f7b939115cd        660MB               21 months ago
+bsm461-kibana       docker.elastic.co/kibana/kibana                 8.15.3                                  linux/amd64         43dffccc4085        1.85GB              2 years ago
+bsm461-mongo        mongo                                           7.0                                     linux/amd64         41e8195b2791        1.19GB              2 weeks ago
+bsm461-s3           chrislusf/seaweedfs                             4.48                                    linux/amd64         4e61d15fd359        724MB               2 months ago
+bsm461-s3-kur       bsm461-araclar                                  2                                       linux/amd64         9586ec8e1244        934MB               4 days ago
+bsm461-spark        apache/spark                                    3.5.3-scala2.12-java17-python3-ubuntu   linux/amd64         a1f2c9dcecb3        1.85GB              2 years ago
+
+Ic surumler (komutla okundu):
+  Apache Kafka 4.0.0 (kafka-topics.sh --version), KRaft, tek dugum
+  Apache Spark 3.5.3 (spark-submit --version) + Delta Lake 3.2.1 + spark-sql-kafka 3.5.3 + hadoop-aws 3.3.4
+  MongoDB 7.0.48 (mongod --version)
+  Elasticsearch 8.15.3 (GET /), Kibana 8.15.3
+  SeaweedFS 4.48 (weed version)
+  Python 3.12.16 - confluent-kafka 2.6.1 (librdkafka 2.6.1), pymongo 4.10.1, elasticsearch 8.15.1, duckdb 1.1.3, matplotlib 3.9.2, boto3 1.35.54
+
+Not: Asama 1'de ayni surumler Ahmet'in bilgisayarinda da dogrulandi (i7-1195G7, 16 GB).
