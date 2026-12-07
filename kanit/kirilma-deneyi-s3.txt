@@ -1,0 +1,47 @@
+Z11 kırılma deneyi 2 — toplu iş Parquet yazarken nesne deposu (S3 / SeaweedFS) durduruldu (7 Aralık 2026)
+Gerçek tablolar bozulmasın diye iş test klasörlerine yazdı: LOG_PARQUET=s3a://islenmis/log_kirilma/ · LOG_TABLO=s3a://tablolar/log_kirilma
+Komut: docker compose exec -e LOG_PARQUET=... -e LOG_TABLO=... spark spark-submit is/toplu_log.py --tekrar 1
+  1) iş bir kez tam çalıştı (hazırlık) · 2) aynı iş yeniden; '6. Parquet' adımı başlayınca 7 s sonra docker compose stop s3, 60 s sonra start s3
+
+== Zaman çizelgesi ve kontrol (kirilma_kontrol.py: Parquet ve Delta satır sayısı, Delta geçmişi)
+18:13:44 1) hazirlik: ayni is tam calisir (test klasorleri)
+18:15:05 hazirlik bitti (cikis 0)
+18:15:15 [once] KONTROL Parquet: 2990963 satir
+18:15:20 [once] KONTROL Delta: 2990963 satir
+18:15:21 [once] KONTROL Delta surum 0 2026-12-07 15:14:38 WRITE
+18:15:21 [once] KONTROL Parquet klasorunde 14 parquet dosyasi
+18:15:21 2) ayni is yeniden; Parquet yazmasi baslayinca S3 durdurulacak
+18:15:58 Parquet yazma adimi basladi
+18:16:05 S3 DURDURULDU (docker compose stop s3)
+18:17:05 S3 BASLATILDI (docker compose start s3)
+18:17:16 s3 durumu: Up 11 seconds (healthy)
+18:18:05 toplu is bitti (job durumu: Completed)
+18:18:14 [sonra] KONTROL Parquet: 2990963 satir
+18:18:18 [sonra] KONTROL Delta: 2990963 satir
+18:18:19 [sonra] KONTROL Delta surum 1 2026-12-07 15:17:44 WRITE
+18:18:19 [sonra] KONTROL Delta surum 0 2026-12-07 15:14:38 WRITE
+18:18:19 [sonra] KONTROL Parquet klasorunde 14 parquet dosyasi
+
+== İş günlüğü (kesinti çalıştırması) — adımlar ve Parquet ölçümleri
+18:15:28 ── 1. Ham veri (şema elle verildi) ─────────────────────────────────────
+18:15:32 ── 2. Kirli kayıt sayımı (Z10) ─────────────────────────────────────�
+18:15:37 ── 3. Tekrar eden olaylar (Z3 idempotentlik) ─────────────────────────────
+18:15:46 ── 4. Temizleme: kritik alanı boş olan → karantina ───────────────────────
+18:15:54 ── 5. Zenginleştirme + ip_bilgisi join + KVKK ────────────────────────────
+18:15:58 ── 6. Parquet (tarih'e göre bölümlü) ───────────────────────────────────�
+18:17:35   📏 parquet_yazma_suresi: 97.64 s  join=broadcast shuffle=8 kodek=zstd
+18:17:35   📏 parquet_boyutu: 41.56 MB  zstd · ek sütunlar dahil (bkz. bicim_deneyi.py)
+18:17:35   📏 parquet_dosya_sayisi: 14 dosya  tarih başına birleştirilmiş
+18:17:35   📏 parquet_ortalama_dosya: 2.97 MB  tarih başına birleştirilmiş
+18:17:35 ── 7. Delta tablosu (Z7 — ikinci yazma ve zaman yolculuğu: delta_deney.py) ────
+18:17:46 ── 8. T1 — Günün saatine ve haftanın gününe göre trafik (Türkiye saati) ────
+18:17:49 ── 9. T2 — Trafiği kim üretiyor? (en üst %1 IP · bot oranı · 5xx yolları) ────
+18:17:56 ── 10. Bölüm anahtarı adayları — sıcak nokta ölçümü (Z3) ─────────────────
+18:17:59 ── 10b. A1 eşiği — 5 dakikalık pencerelerde normal 5xx oranı ─────────────
+18:18:01 ── 11. Servis özeti → MongoDB'ye yüklenecek (araclar/mongo_log.py) ───────
+18:18:04 ✓ Bitti. Ölçümler: kanit/olcumler.csv · grafik verisi: /tmp/kirilma_veri
+
+== Karşılaştırma: aynı adım kesintisiz (hazırlık çalıştırması)
+  📏 parquet_yazma_suresi: 8.4 s  join=broadcast shuffle=8 kodek=zstd
+
+== Günlükte hata iletisi: yok (ERROR / Exception satırı 0) — S3A istemcisi bağlantıyı sessizce yeniden denedi

@@ -1,0 +1,49 @@
+Z11 kırılma deneyi 1 — akış işi ve üretici çalışırken Kafka durduruldu (7 Aralık 2026, Selim'in bilgisayarı)
+Komutlar: akis_log.py --cikti delta --deney kirilma_kafka --sure 420 · uretici.py --hiz 50 --sure 300
+          90 s sonra: docker compose stop kafka · 60 s sonra: docker compose start kafka
+          sonra aynı akış komutu yeniden (--sure 150) · akis_kontrol.py --deney kirilma_kafka --gonderilen 15000
+
+== Zaman çizelgesi
+18:04:39 akis isi hazir
+18:04:40 uretici basladi
+18:06:11 KAFKA DURDURULDU (docker compose stop kafka)
+18:07:12 KAFKA BASLATILDI (docker compose start kafka)
+18:07:35 kafka durumu: Up 22 seconds (healthy)
+18:09:40 uretici bitti
+18:09:40 akis isi bitti (durum: Completed)
+18:09:40 gonderilen=15000
+18:09:41 ofset web-loglari:0:179309
+18:09:41 ofset web-loglari:1:224721
+18:09:41 ofset web-loglari:2:168962
+18:10:32 yeniden baslatma
+18:13:15 yeniden baslatilan is bitti
+
+== Kafka'daki ileti sayısı (kafka-get-offsets), deneyden önce: web-loglari:0:174592 1:218844 2:164535 (toplam 557971)
+   deneyden sonra: 179309 + 224721 + 168962 = 572992 → fark 15021 = gönderilen 15000 + bilerek tekrarlanan 21
+
+== Üretici (librdkafka) günlüğü — kesinti sırasında
+18:06:10 %6|1796655970.513|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Disconnected (after 89683ms in state UP)
+18:06:10 %3|1796655970.848|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 2ms in state CONNECT)
+18:06:11 %3|1796655971.051|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT, 1 identical er
+18:06:16 %3|1796655976.091|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3949ms in state CONNECT)
+18:06:44 %3|1796656004.443|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Failed to resolve 'kafka:29092': Name or service not known (after 3942ms in state CONNECT, 4 identical 
+18:07:18 %3|1796656038.590|FAIL|rdkafka#producer-1| [thrd:kafka:29092/bootstrap]: kafka:29092/1: Connect to ipv4#172.18.0.3:29092 failed: Connection refused (after 0ms in state CONNECT)
+18:09:40 ✓ toplam 15.000 olay
+
+== Akış işi günlüğü — hata
+18:07:13 org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-0 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 2.0 in stage 475.0 (TID 2631) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-2 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 1.0 in stage 475.0 (TID 2630) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-0 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 2.0 in stage 481.0 (TID 2637) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-2 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 0.0 in stage 481.0 (TID 2635) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-1 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 1.0 in stage 481.0 (TID 2636) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-0 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 1.0 in stage 478.0 (TID 2633) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-0 could be determined
+18:07:13 15:07:13 WARN TaskSetManager: Lost task 2.0 in stage 478.0 (TID 2634) (3ed6490a19eb executor driver): org.apache.kafka.common.errors.TimeoutException: Timeout of 60000ms expired before the position for partition web-loglari-2 could be determined
+
+== Yeniden başlatılan akış işi — ilk yığınlar
+18:10:42   [a1_alarm #45] okunan=100 · süre=3675 ms {'queryPlanning': 585, 'getBatch': 16, 'addBatch': 2968, 'commitOffsets': 59} · toplam okunan=100 · watermark'ın attığı=0 · tekrar=0
+18:10:46   [a1_alarm #46] okunan=10518 · süre=4164 ms {'queryPlanning': 114, 'commitOffsets': 158, 'latestOffset': 81, 'addBatch': 3715, 'walCommit': 86} · toplam okunan=10618 · watermark'ın att�
+18:10:47   [a1_alarm #47] okunan=0 · süre=882 ms {'queryPlanning': 122, 'commitOffsets': 60, 'latestOffset': 24, 'addBatch': 593, 'walCommit': 81} · toplam okunan=10618 · watermark'ın attığı=0
+
+== akis_kontrol (yeniden başlatmadan önce): A1 sayılan 3 997 / 15 000 (gönderilen − sayılan 11 003, %73.35)
+== akis_kontrol (yeniden başlatmadan sonra): A1 sayılan 14 994 / 15 000 (fark 6 = %0.04 kirli ileti) · iki kez yazılan A1 penceresi 0 · A2 (pencere, yol) 0
