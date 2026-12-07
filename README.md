@@ -43,7 +43,8 @@ docker compose exec -T araclar python araclar/senaryo.py --grup G231210035 --sab
 ## 2. Toplu hat
 
 ```bash
-# Ham veri: 14 günlük, 3 milyon olay (aynı grup kodu her seferinde aynı veriyi üretir)
+# Ham veri: 14 günlük, 3 milyon olay (aynı grup kodu aynı dağılımı üretir). Not: üretici "son 14 günü" BUGÜNÜN tarihine
+# göre üretir; raporun ölçümleri 3 Aralık 2026'da alındı — başka bir günde sayılar binde birkaç farklı çıkar (kanit/sifirdan-deneme.txt).
 docker compose exec araclar python araclar/uretici.py --grup G231210035 --sablon log --toplu 3000000 --gun 14
 
 # Kitin iskelet işi (Adım 6.2, bir kez). DİKKAT: ham IP'yi işlenmiş katmana ve Delta'ya yazar.

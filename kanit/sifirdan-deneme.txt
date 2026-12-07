@@ -1,0 +1,48 @@
+Sıfırdan çalıştırma denemesi (Adım 17.1) — 7 Aralık 2026, Selim'in bilgisayarı
+Depo (teslim edilecek commit 70846e3) boş bir klasöre klonlandı; yalnızca README'deki komutlar sırayla çalıştırıldı.
+Gerçek veriye dokunmamak için ayrı Docker proje adıyla (COMPOSE_PROJECT_NAME=bsm461sifir → yeni, boş birimler);
+komutların kendisi README'dekiyle aynı (otomasyon için 'exec -T', akış işi için '--sure', üretici '--sure 180').
+Sonra: docker compose ... down -v (yalnızca test birimleri silindi).
+
+== Adım | çıkış kodu | süre
+21:25:03 | kod=0 |      0 s | 1.1 cp .env.example .env + KVKK_TUZ degistir
+21:25:06 | kod=0 |      3 s | 1.2 docker compose build araclar
+21:25:28 | kod=0 |     22 s | 1.3 up -d (arama, pano, servis)
+21:25:35 | kod=0 |      8 s | 1.4 dogrula.py
+21:27:08 | kod=0 |     92 s | 1.5 dogrula_spark.py
+21:27:08 | kod=0 |      0 s | 1.6 senaryo (PowerShell)
+21:27:53 | kod=0 |     45 s | 2.1 uretici --toplu 3000000 --gun 14
+21:28:41 | kod=0 |     48 s | 2.2 toplu_is.py --sablon log
+21:28:42 | kod=0 |      1 s | 2.3 s3://tablolar/log/ sil (README tek satir)
+21:29:55 | kod=0 |     73 s | 2.4 toplu_log.py (son hal)
+21:30:37 | kod=0 |     41 s | 2.5 bicim_deneyi.py
+21:31:09 | kod=0 |     32 s | 2.6 delta_deney ikinci-yazma
+21:31:26 | kod=0 |     17 s | 2.7 delta_deney gecmis
+21:31:53 | kod=0 |     27 s | 2.8 delta_deney hazirla
+21:32:07 | kod=0 |     14 s | 2.9 delta_deney kontrol
+21:32:08 | kod=0 |      2 s | 2.10 grafikler.py
+21:32:16 | kod=0 |      8 s | 3.1 mongo_log.py --sinir-ms 50 --olcek-gun 1095
+21:32:32 | kod=0 |     16 s | 3.2 es_log.py --karsilastir
+21:32:33 | kod=0 |      1 s | 3.3 kibana_pano.py
+21:33:10 | kod=0 |     13 s | 4.1 kafka_bolum_deneyi.py
+21:33:12 | kod=0 |      2 s | 4.2 bolum-hiz-testi olustur
+21:33:19 | kod=0 |      7 s | 4.3 producer-perf acks=all
+21:34:25 | kod=0 |     66 s | 4.4 consumer-perf
+21:34:27 | kod=0 |      2 s | 4.5 bolum-hiz-testi sil
+21:34:28 | kod=0 |      2 s | 4.6 web-loglari olustur
+21:34:30 | kod=0 |      2 s | 4.7 alarmlar olustur
+21:34:31 | kod=0 |      2 s | 4.8 yavas_yollar olustur
+21:34:42 | kod=0 |      0 s | 4.9 akis_log.py ilk_son: Checkpoint satiri goruldu
+21:37:42 | kod=0 |    180 s | 4.10 uretici --hiz 50 --sure 180
+21:38:45 | kod=0 |      0 s | 4.11 akis isi bitti (gunluk ozeti)
+21:39:05 | kod=0 |     20 s | 4.12 akis_kontrol.py --gonderilen 9000
+21:39:07 | kod=0 |      2 s | 4.13 kafka-get-offsets
+
+== Kontrol edilen sonuçlar
+  dogrula.py: Çekirdek kit çalışıyor · dogrula_spark.py: Spark tarafı çalışıyor
+  toplu_log.py: 3 000 000 satır · kusurlu 6 006 · tekrar 6 033 · karantina 3 438 · en üst %1 IP %65.32 · A1 eşiği %20: 42/42, yanlış alarm 0
+  delta_deney: sürüm 0 → 1 (UPDATE), ajanı boş 817 → 0 · mongo_log: E1 p99 0.582 ms · es_log: 213 637 belge, ham IP'li belge REDDEDİLDİ · kibana_pano: tamam
+  akış: 9 000 gönderildi, A1 8 996 saydı (%0.04 kirli), iki kez yazılan pencere 0 / 0 · bölümler 2 820 / 3 550 / 2 642
+
+Not: üretici 'son 14 günü' bugünün tarihine göre üretir (bu denemede 23 Kas – 6 Ara; raporun ölçümleri 3 Aralık'ta 19 Kas – 2 Ara).
+Günlük tohumlar tarihe bağlı olduğu için sayılar binde birkaç farklı çıkar (kusurlu 6 017 ↔ 6 006, tekrar 6 036 ↔ 6 033); dağılım aynı.
