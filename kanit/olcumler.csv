@@ -841,3 +841,27 @@ zaman,is,olcum,deger,birim,aciklama
 2026-12-07 15:19:00,kirilma_s3,kesinti_sonrasi_parquet_satir,2990963,satır,14 dosya · beklenen 2 990 963 (eksiksiz)
 2026-12-07 15:19:00,kirilma_s3,kesinti_sonrasi_delta_surum,1,sürüm,"sürüm 0 (hazırlık) + sürüm 1 (kesintili çalıştırma), 2 990 963 satır"
 2026-12-07 15:19:00,kirilma_s3,gunlukteki_hata_iletisi,0,satır,ERROR/Exception yok — tek belirti süre (8.4 → 97.6 s)
+2026-12-03 13:59:45,toplu_log,spark_ui_asama6_gorev_sayisi,21,görev,Spark UI Stage 6 (tekrar ayıklamanın okuma aşaması) · join=broadcast · kanit/spark-ui-broadcast-gorev-dagilimi.png ekran görüntüsünden
+2026-12-03 13:59:45,toplu_log,spark_ui_asama6_girdi,516.7,MiB,Stage 6 Input Size / Records: 516.7 MiB / 3000000 · kanit/spark-ui-broadcast-gorev-dagilimi.png
+2026-12-03 13:59:45,toplu_log,spark_ui_asama6_toplam_gorev_suresi,1.4,dk,Total Time Across All Tasks · kanit/spark-ui-broadcast-gorev-dagilimi.png
+2026-12-03 13:59:45,toplu_log,spark_ui_asama6_gorev_suresi_ortanca,5,s,21 görev · en küçük 0.7 s · 25. yüzdelik 3 s · en büyük 5 s · kanit/spark-ui-broadcast-gorev-dagilimi.png
+2026-12-03 13:59:45,toplu_log,spark_ui_asama6_bellek_tasmasi,471.7,MiB,Spill (Memory) 471.7 MiB · Spill (Disk) 100.4 MiB · kanit/spark-ui-broadcast-gorev-dagilimi.png
+2026-12-03 13:59:45,toplu_log,explain_tekrar_ayiklama_shuffle_boyutu,462.1,MiB,"ShuffleQueryStage (6) Statistics(sizeInBytes=462.1 MiB, rowCount=2.99E+6) · kanit/explain-1-zenginlestirme-broadcast.txt"
+2026-12-03 14:04:45,toplu_log,is_toplam_suresi,77.5,s,"son hâl toplu_log.py (join=broadcast, kodek=zstd), 3 000 000 satır · docker compose exec komutunun baştan sona süresi (join ölçüm tekrarları dahil) · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı"
+2026-12-03 14:08:03,delta_deney,kesme_ani,10.3,s,"400 dosyalık üzerine yazma 'YAZMA BAŞLADI'dan 10.3 s sonra Ctrl+C (Parquet ve Delta ayrı ayrı, ikisi de 10.3 s) · ilk denemede 3.3 s sonra kesildi, ikisi de sağlam kaldı · kesilen Delta klasöründe 49 Parquet dosyası, _delta_log'da 2 kayıt · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı"
+2026-12-05 00:01:48,akis_log,olgunluk_kurali_oncesi_yanlis_alarm,28.6,%,"deney=ilk2 (olgunluk kuralı yokken) · pencere 00:00–00:05, yalnızca 98 istek (1 dk'lık veri) · 5xx oranı %28.6 > eşik %20 · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı"
+2026-12-05 00:15:07,akis_log,olgunluk_kurali_oncesi_yanlis_alarm,33.3,%,"deney=dogrulama (olgunluk kuralı yokken) · iş başlarken pencere 23:58–00:03, yalnızca 3 istek (geç olaylar) · 5xx oranı %33.3 > eşik %20 · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı"
+2026-12-05 00:23:53,akis_kontrol,a2_en_yavas_yol_ort_ms,168.5,ms,deney=ilk_son · en yavaş yol /odeme · en büyük p95 496.4 ms · A2 65 satır · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı
+2026-12-07 14:51:36,es_log,es_arama1_sonuc,1423,sonuç,"/api altında 5xx (term yol.hiyerarsi + range durum) · en yavaşı /api/arama 503, 1441 ms · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı"
+2026-12-07 14:51:36,es_log,es_toplama1_en_cok_5xx_yol,5597,5xx,/urun/{id} · 81835 istek · en yavaş yol /odeme ort 176 ms p95 493 ms · çalıştırma çıktısından olcumler.csv'ye 8 Aralık'ta aktarıldı
+2026-12-03 14:04:45,toplu_log,t1_tepe_saat_gunluk_istek,17028.2,istek/gün,T1 · tr_saat=20 (Türkiye) · günde ortalama · dip saat tr_saat=2: 1304.1 → tepe ÷ dip = 13.1 · analiz/veri/t1_saatlik_trafik.csv
+2026-12-03 14:04:45,toplu_log,t1_saatlik_5xx_ortanca,6.04,%,T1 · 24 saatin 5xx oranlarının ortancası · en yüksek saat 12:00 %9.76 · analiz/veri/t1_saatlik_trafik.csv
+2026-12-03 14:04:45,toplu_log,t1_haftagunu_en_yogun,213701.5,istek/gün,T1 · Çarşamba (tr_gun=3) · en sakin Salı (tr_gun=2) 213547.0 · analiz/veri/t1_haftagunu_trafik.csv
+2026-12-03 14:04:45,toplu_log,t2_bot_orani_kurum_araligi,33.35,%,T2 · en yüksek: ev %33.35 · en düşük: veri-merkezi ve kurumsal %33.31 · mobil %33.33 · analiz/veri/t2_bot_kurum.csv
+2026-12-07 18:29:55,sifirdan_deneme,readme_adim_sayisi,32,adım,README §1–§4 komutları sırayla · hepsi çıkış kodu 0 · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)
+2026-12-07 18:29:55,sifirdan_deneme,kusurlu_satir,6006,satır,toplu_log.py · 3 000 000 satır · üretici 14 günü bugüne göre üretir (bu deneme 23 Kas – 6 Ara; rapor ölçümleri 19 Kas – 2 Ara → 6 017) · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)
+2026-12-07 18:29:55,sifirdan_deneme,tekrar_eden_olay,6033,satır,rapor ölçümünde 6 036 · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)
+2026-12-07 18:29:55,sifirdan_deneme,karantina_kayit,3438,satır,rapor ölçümünde 3 440 · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)
+2026-12-07 18:32:32,sifirdan_deneme,es_indekslenen_belge,213637,belge,son gün (6 Ara) · ham IP'li belge reddedildi · rapor ölçümünde 213 629 (2 Ara) · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)
+2026-12-07 18:39:05,sifirdan_deneme,akis_gonderilen_sayilan,8996,olay,"üretici 9 000 gönderdi, A1 8 996 saydı (%0.04 kirli ileti) · iki kez yazılan pencere 0 / 0 · kanit/sifirdan-deneme.txt (README'nin temiz klonla sıfırdan denenmesi; ayrı Docker projesi)"
+2026-12-08 00:28:47,ip_bilgisi,ip_bilgisi_boyutu,43286,bayt,s3://ham/boyut/log/ip_bilgisi.csv · 2000 satır + başlık (≈ 43 KB) · broadcast join'in küçük tablosu (Bölüm 7)
